@@ -1,0 +1,74 @@
+[
+  {
+    "id": "seed-green-bengaluru",
+    "title": "Green Bengaluru Initiative",
+    "category": "Tree Plantation",
+    "location": "Bengaluru, KA",
+    "startAt": "2026-12-05T09:00:00+05:30",
+    "ngoName": "Hasiru Dala Green Trust",
+    "hours": 4,
+    "spots": 14,
+    "image": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=85",
+    "description": "Join fellow eco-volunteers in planting native saplings across Bengaluru. Gloves and refreshments provided."
+  },
+  {
+    "id": "seed-food-donation",
+    "title": "Food Donation Drive",
+    "category": "Social Welfare",
+    "location": "Bengaluru, KA",
+    "startAt": "2026-12-12T10:00:00+05:30",
+    "ngoName": "Akshaya Annapurna Collective",
+    "hours": 3,
+    "spots": 9,
+    "image": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=85",
+    "description": "Help sort, pack, and distribute nutritious food boxes to families in the community."
+  },
+  {
+    "id": "seed-teach-for-a-cause",
+    "title": "Teach for a Cause",
+    "category": "Education",
+    "location": "Bengaluru, KA",
+    "startAt": "2026-12-14T16:00:00+05:30",
+    "ngoName": "Vidya Setu Learning Foundation",
+    "hours": 3,
+    "spots": 6,
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=85",
+    "description": "Mentor children in creative storytelling, foundational math, and hands-on science activities."
+  },
+  {
+    "id": "seed-ulsoor-cleanup",
+    "title": "Ulsoor Lake Cleanup Drive",
+    "category": "Tree Plantation",
+    "location": "Bengaluru, KA",
+    "startAt": "2026-12-18T07:30:00+05:30",
+    "ngoName": "Friends of Lakes Bengaluru",
+    "hours": 4,
+    "spots": 22,
+    "image": "https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=800&q=85",
+    "description": "Help restore the shoreline by removing litter and planting native wetland species."
+  },
+  {
+    "id": "seed-blanket-distribution",
+    "title": "Winter Blanket Distribution",
+    "category": "Social Welfare",
+    "location": "Bengaluru, KA",
+    "startAt": "2026-12-20T18:30:00+05:30",
+    "ngoName": "Karuna Shelter Network",
+    "hours": 3,
+    "spots": 11,
+    "image": "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=800&q=85",
+    "description": "Distribute warm blankets and hygiene kits during an evening community outreach drive."
+  },
+  {
+    "id": "seed-digital-literacy",
+    "title": "Digital Literacy for Youth",
+    "category": "Education",
+    "location": "Bengaluru, KA",
+    "startAt": "2026-12-22T11:00:00+05:30",
+    "ngoName": "CodeForChange India",
+    "hours": 4,
+    "spots": 8,
+    "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=85",
+    "description": "Introduce students to computer skills, internet safety, and career exploration."
+  }
+]

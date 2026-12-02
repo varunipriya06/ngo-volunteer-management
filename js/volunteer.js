@@ -1,280 +1,186 @@
-// Ensure sample volunteer data exists so direct dashboard navigation always works
-if (!localStorage.getItem("ngo_volunteers")) {
-  localStorage.setItem(
-    "ngo_volunteers",
-    JSON.stringify([
-      {
-        id: "v1",
-        name: "Ananya Rao",
-        email: "ananya@example.com",
-        phone: "9876543210",
-        city: "Bengaluru",
-        skills: ["Teaching", "Public Speaking"],
-        participated: ["Weekend Literacy Drive"],
-        latestUpdate: "Completed 4 hours tutoring primary students."
-      },
-      {
-        id: "v2",
-        name: "Rohan Sharma",
-        email: "rohan@example.com",
-        phone: "9123456780",
-        city: "Mysuru",
-        skills: ["First Aid", "Event Management"],
-        participated: ["Rural Health Camp"],
-        latestUpdate: "Managed patient registration desk."
-      }
-    ])
-  );
+let currentVolunteer = null;
+let attendanceRecords = [];
+let activityChart = null;
+
+function renderVolunteerProfile() {
+  const container = document.getElementById("volunteerProfileDetails");
+  container.replaceChildren();
+
+  const fields = [
+    ["Full Name", currentVolunteer.name],
+    ["Email", currentVolunteer.email],
+    ["Phone", currentVolunteer.phone || "Not provided"],
+    ["City", currentVolunteer.city || "Not provided"]
+  ];
+  fields.forEach(([label, value]) => {
+    const row = document.createElement("div");
+    row.className = "flex justify-between gap-4 py-1.5 border-b border-gray-100 text-sm";
+    const labelElement = document.createElement("span");
+    labelElement.className = "text-gray-500";
+    labelElement.textContent = label;
+    const valueElement = document.createElement("span");
+    valueElement.className = "text-right text-[#11221B]";
+    valueElement.textContent = value;
+    row.append(labelElement, valueElement);
+    container.appendChild(row);
+  });
+
+  const skillLabel = document.createElement("span");
+  skillLabel.className = "block text-xs font-bold uppercase tracking-wider text-gray-500 my-3";
+  skillLabel.textContent = "Skills";
+  container.appendChild(skillLabel);
+
+  const skills = document.createElement("div");
+  skills.className = "flex flex-wrap gap-2";
+  currentVolunteer.skills.forEach((skill) => {
+    const badge = document.createElement("span");
+    badge.className = "inline-block px-3 py-1 rounded-full bg-[#DDF2E4] text-[#164234] text-xs font-semibold";
+    badge.textContent = skill;
+    skills.appendChild(badge);
+  });
+  if (!currentVolunteer.skills.length) {
+    skills.textContent = "No skills added yet.";
+    skills.className = "text-sm text-gray-500";
+  }
+  container.appendChild(skills);
+
+  const attended = attendanceRecords.filter((record) => record.status === "Present");
+  document.getElementById("vol-stat-events").textContent = attended.length;
+  document.getElementById("vol-stat-hours").textContent =
+    `${attended.reduce((total, record) => total + Number(record.hours), 0)} hrs`;
+  document.getElementById("vol-stat-skills").textContent = currentVolunteer.skills.length;
 }
 
-const loggedInEmail = sessionStorage.getItem("loggedInVolunteerEmail");
-if (!loggedInEmail) {
-  window.location.href = "index.html";
+function renderVolunteerAttendance() {
+  const tbody = document.getElementById("myAttendanceTableBody");
+  tbody.replaceChildren();
+  if (!attendanceRecords.length) {
+    tbody.innerHTML = '<tr><td colspan="4" class="px-5 py-8 text-center text-sm text-gray-500">No attendance logs recorded yet. Apply for an opportunity and check in using its event code.</td></tr>';
+    return;
+  }
+
+  attendanceRecords.forEach((record) => {
+    const row = document.createElement("tr");
+    row.className = "hover:bg-[#FAF9F6] transition-colors";
+    row.innerHTML = `
+      <td class="px-5 py-4 font-bold text-[#11221B]">${Api.escapeHtml(record.event)}</td>
+      <td class="px-5 py-4"><span class="px-3 py-1 rounded-full bg-[#DDF2E4] text-[#164234] text-xs font-bold">${Api.escapeHtml(record.status)}</span></td>
+      <td class="px-5 py-4 text-sm text-gray-600">${Api.escapeHtml(record.update_note || "—")}</td>
+      <td class="px-5 py-4 text-xs text-gray-500">${Api.escapeHtml(new Date(record.attended_at).toLocaleString())}</td>`;
+    tbody.appendChild(row);
+  });
 }
 
-document.getElementById("volLogoutBtn").addEventListener("click", () => {
-  sessionStorage.removeItem("loggedInVolunteerEmail");
-  window.location.href = "index.html";
+function renderVolunteerChart() {
+  const canvas = document.getElementById("activityChart");
+  if (typeof Chart !== "function") {
+    canvas.insertAdjacentHTML("afterend", '<p role="status" class="text-sm text-gray-500">The activity chart could not be loaded.</p>');
+    return;
+  }
+  if (activityChart) activityChart.destroy();
+
+  const totals = new Map();
+  attendanceRecords.filter((record) => record.status === "Present").forEach((record) => {
+    totals.set(record.category, (totals.get(record.category) || 0) + Number(record.hours));
+  });
+  activityChart = new Chart(canvas.getContext("2d"), {
+    type: "bar",
+    data: {
+      labels: Array.from(totals.keys()),
+      datasets: [{
+        label: "Verified volunteer hours",
+        data: Array.from(totals.values()),
+        backgroundColor: ["#164234", "#2D6A4F", "#52B788"],
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+  });
+}
+
+async function refreshVolunteerDashboard() {
+  const data = await Api.get("/api/volunteer/dashboard");
+  currentVolunteer = data.volunteer;
+  attendanceRecords = data.attendance;
+  renderVolunteerProfile();
+  renderVolunteerAttendance();
+  renderVolunteerChart();
+}
+
+document.getElementById("volLogoutBtn").addEventListener("click", async () => {
+  try {
+    await Api.logout();
+    window.location.assign("index.html");
+  } catch (error) {
+    document.getElementById("volunteer-status").textContent = error.message;
+  }
 });
 
-const volunteers = JSON.parse(localStorage.getItem("ngo_volunteers") || "[]");
-let currentVolunteer = volunteers.find(
-  (v) => v.email.toLowerCase() === (loggedInEmail || "").toLowerCase()
-);
-
-if (!currentVolunteer && loggedInEmail) {
-  currentVolunteer = {
-    id: "v-" + Date.now(),
-    name: loggedInEmail.split("@")[0].replace(/[._]/g, " "),
-    email: loggedInEmail,
-    phone: "9876543210",
-    city: "Bengaluru",
-    skills: ["Teaching", "Environment", "Event Management"],
-    participated: ["Green Bengaluru Initiative"],
-    latestUpdate: "Active community volunteer"
-  };
-  volunteers.push(currentVolunteer);
-  localStorage.setItem("ngo_volunteers", JSON.stringify(volunteers));
-}
-
-function getAllUpcomingEvents() {
-  const adminEvents = JSON.parse(localStorage.getItem("ngo_events") || "[]").map((ev) => ({
-    title: ev.title,
-    ngo: ev.ngo,
-    date: ev.date,
-    skillsNeeded: ["teaching", "first aid", "event management", "environment", "social media"],
-    urgent: true
-  }));
-
-  const defaultEvents = [
-    {
-      title: "Weekend Children's Coding & Math Workshop",
-      ngo: "Asha Education Foundation",
-      date: "2026-12-06",
-      skillsNeeded: ["teaching", "coding", "mentoring"],
-      urgent: true
-    },
-    {
-      title: "Community First-Aid & Blood Drive",
-      ngo: "CareHands Health Trust",
-      date: "2026-12-12",
-      skillsNeeded: ["first aid", "medical", "event management"],
-      urgent: true
-    },
-    {
-      title: "Lake Cleanup & Sapling Drive",
-      ngo: "Green Earth Initiative",
-      date: "2026-12-18",
-      skillsNeeded: ["environment", "social media", "photography", "event management"],
-      urgent: false
-    }
-  ];
-
-  return [...adminEvents, ...defaultEvents];
-}
-
-function renderProfile() {
-  const container = document.getElementById("volunteerProfileDetails");
-  const skillBadges = currentVolunteer.skills
-    .map((s) => `<span class="inline-block px-3 py-1 rounded-full bg-[#DDF2E4] text-[#164234] text-xs font-semibold mr-1.5 mb-1.5">${s}</span>`)
-    .join("");
-
-  container.innerHTML = `
-    <div class="space-y-2.5 text-sm text-gray-700">
-      <div class="flex justify-between py-1.5 border-b border-gray-100"><span class="text-gray-500">Full Name</span><strong class="text-[#11221B]">${currentVolunteer.name}</strong></div>
-      <div class="flex justify-between py-1.5 border-b border-gray-100"><span class="text-gray-500">Email</span><span>${currentVolunteer.email}</span></div>
-      <div class="flex justify-between py-1.5 border-b border-gray-100"><span class="text-gray-500">Phone</span><span>${currentVolunteer.phone}</span></div>
-      <div class="flex justify-between py-1.5 border-b border-gray-100"><span class="text-gray-500">City</span><span>${currentVolunteer.city}</span></div>
-      <div class="pt-1">
-        <span class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Verified Skills</span>
-        <div>${skillBadges || "None listed"}</div>
-      </div>
-    </div>
-  `;
-
-  const statEvents = document.getElementById("vol-stat-events");
-  const statHours = document.getElementById("vol-stat-hours");
-  const statSkills = document.getElementById("vol-stat-skills");
-  if (statEvents) statEvents.textContent = currentVolunteer.participated.length;
-  if (statHours) statHours.textContent = `${currentVolunteer.participated.length * 4} hrs`;
-  if (statSkills) statSkills.textContent = currentVolunteer.skills.length;
-}
+document.getElementById("qrCheckInForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const status = document.getElementById("volunteer-status");
+  try {
+    await Api.post("/api/volunteer/check-in", {
+      code: document.getElementById("checkInCodeInput").value.trim()
+    });
+    await refreshVolunteerDashboard();
+    status.textContent = "Attendance recorded successfully.";
+    event.currentTarget.reset();
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
 
 document.getElementById("downloadCertBtn").addEventListener("click", () => {
-  if (currentVolunteer.participated.length === 0) {
-    alert("Participate in or apply to at least one event to unlock your Contribution Certificate!");
+  const attended = attendanceRecords.filter((record) => record.status === "Present");
+  if (!attended.length) {
+    document.getElementById("volunteer-status").textContent =
+      "A certificate is available after an attendance record is confirmed.";
+    return;
+  }
+  if (!window.jspdf || typeof window.jspdf.jsPDF !== "function") {
+    document.getElementById("volunteer-status").textContent =
+      "The certificate generator could not be loaded. Check your connection and reload.";
     return;
   }
 
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: "landscape" });
-
-  doc.setDrawColor(22, 66, 52);
-  doc.setLineWidth(3);
-  doc.rect(12, 12, 273, 186);
-
-  doc.setFontSize(26);
-  doc.setTextColor(22, 66, 52);
-  doc.text("CERTIFICATE OF VOLUNTEER CONTRIBUTION", 148.5, 45, { align: "center" });
-
-  doc.setFontSize(14);
-  doc.setTextColor(75, 85, 99);
-  doc.text("This certificate is proudly presented to", 148.5, 68, { align: "center" });
-
-  doc.setFontSize(24);
-  doc.setTextColor(17, 34, 27);
-  doc.text(currentVolunteer.name, 148.5, 86, { align: "center" });
-
-  doc.setFontSize(13);
-  doc.setTextColor(75, 85, 99);
-  const eventsText = currentVolunteer.participated.join(", ");
-  doc.text(
-    "In recognition of dedicated community service and active participation in:",
-    148.5,
-    106,
-    { align: "center" }
-  );
-  doc.setFontSize(12);
-  doc.text(eventsText, 148.5, 118, { align: "center", maxWidth: 230 });
-
-  doc.setFontSize(12);
-  doc.text(`Skills Contributed: ${currentVolunteer.skills.join(", ")}`, 148.5, 138, { align: "center" });
-  doc.text(`Issued on: ${new Date().toLocaleDateString()}`, 40, 172);
-  doc.text("Hands Of Hope • Authorized NGO Coordinator", 255, 172, { align: "right" });
-
-  doc.save(`${currentVolunteer.name.replace(/\s+/g, "_")}_Volunteer_Certificate.pdf`);
+  const documentPdf = new jsPDF({ orientation: "landscape" });
+  documentPdf.setDrawColor(22, 66, 52);
+  documentPdf.setLineWidth(3);
+  documentPdf.rect(12, 12, 273, 186);
+  documentPdf.setFontSize(26);
+  documentPdf.setTextColor(22, 66, 52);
+  documentPdf.text("CERTIFICATE OF VOLUNTEER CONTRIBUTION", 148.5, 45, { align: "center" });
+  documentPdf.setFontSize(14);
+  documentPdf.setTextColor(75, 85, 99);
+  documentPdf.text("Presented to", 148.5, 68, { align: "center" });
+  documentPdf.setFontSize(24);
+  documentPdf.setTextColor(17, 34, 27);
+  documentPdf.text(currentVolunteer.name, 148.5, 86, { align: "center" });
+  documentPdf.setFontSize(12);
+  documentPdf.setTextColor(75, 85, 99);
+  const eventLines = attended.map((record) => `${record.event} (${record.hours} hours)`).join("; ");
+  documentPdf.text(eventLines, 148.5, 112, { align: "center", maxWidth: 230 });
+  documentPdf.text(`Issued on: ${new Date().toLocaleDateString()}`, 40, 172);
+  documentPdf.text("Hands Of Hope", 255, 172, { align: "right" });
+  documentPdf.save(`${currentVolunteer.name.replace(/[^\w-]+/g, "_")}_Volunteer_Certificate.pdf`);
 });
 
-document.getElementById("qrCheckInForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const enteredCode = document.getElementById("checkInCodeInput").value.trim().toUpperCase();
-  const allEvents = getAllUpcomingEvents();
-
-  const matchedEvent = allEvents.find((ev) => {
-    const expectedCode =
-      "CHK-" + ev.title.replace(/[^A-Za-z0-9]/g, "").slice(0, 6).toUpperCase() + "-2026";
-    return expectedCode === enteredCode;
-  });
-
-  if (!matchedEvent) {
-    alert("Invalid check-in code. Please verify the code from the event QR pass.");
-    return;
-  }
-
-  const attendance = JSON.parse(localStorage.getItem("ngo_attendance") || "[]");
-  attendance.unshift({
-    volunteer: currentVolunteer.name,
-    event: matchedEvent.title,
-    status: "Present (QR Verified)",
-    update: "Checked in via Event QR Code",
-    date: new Date().toLocaleDateString()
-  });
-  localStorage.setItem("ngo_attendance", JSON.stringify(attendance));
-
-  const allVols = JSON.parse(localStorage.getItem("ngo_volunteers") || "[]");
-  const idx = allVols.findIndex((v) => v.email.toLowerCase() === currentVolunteer.email.toLowerCase());
-  if (idx !== -1) {
-    if (!allVols[idx].participated.includes(matchedEvent.title)) {
-      allVols[idx].participated.push(matchedEvent.title);
+window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const session = await Api.get("/api/session");
+    if (!session.user || session.user.role !== "volunteer") {
+      window.location.replace("index.html");
+      return;
     }
-    allVols[idx].latestUpdate = `QR Checked-In: ${matchedEvent.title}`;
-    localStorage.setItem("ngo_volunteers", JSON.stringify(allVols));
-    currentVolunteer.participated = allVols[idx].participated;
-    currentVolunteer.latestUpdate = allVols[idx].latestUpdate;
+    if (session.csrfToken) Api.setCsrfToken(session.csrfToken);
+    await refreshVolunteerDashboard();
+  } catch (error) {
+    document.getElementById("volunteer-status").textContent = error.message;
   }
-
-  renderMyAttendance();
-  renderProfile();
-  renderActivityChart();
-  alert(`Attendance marked Present for "${matchedEvent.title}"!`);
-  e.target.reset();
 });
-
-function renderMyAttendance() {
-  const allAttendance = JSON.parse(localStorage.getItem("ngo_attendance") || "[]");
-  const myRecords = allAttendance.filter(
-    (r) => r.volunteer.toLowerCase() === currentVolunteer.name.toLowerCase()
-  );
-
-  const tbody = document.getElementById("myAttendanceTableBody");
-  tbody.innerHTML = myRecords.length
-    ? myRecords
-        .map(
-          (r) => `
-        <tr class="hover:bg-[#FAF9F6] transition-colors">
-          <td class="px-5 py-4 font-bold text-[#11221B]">${r.event}</td>
-          <td class="px-5 py-4"><span class="px-3 py-1 rounded-full bg-[#DDF2E4] text-[#164234] text-xs font-bold">${r.status}</span></td>
-          <td class="px-5 py-4 text-sm text-gray-600">${r.update}</td>
-          <td class="px-5 py-4 text-xs text-gray-500">${r.date}</td>
-        </tr>`
-        )
-        .join("")
-    : `<tr><td colspan="4" class="px-5 py-8 text-center text-sm text-gray-400">No attendance logs recorded yet. Enter an Event QR code above to check in.</td></tr>`;
-}
-
-let chartInstance = null;
-function renderActivityChart() {
-  const ctx = document.getElementById("activityChart").getContext("2d");
-  if (chartInstance) {
-    chartInstance.destroy();
-  }
-
-  const completedCount = currentVolunteer.participated.length;
-  const skillCount = currentVolunteer.skills.length;
-
-  chartInstance = new Chart(ctx, {
-    type: "bar",
-    data: {
-      labels: ["Teaching Drives", "Health Camps", "Eco Cleanups", "Total Events"],
-      datasets: [
-        {
-          label: "Activities Performed",
-          data: [
-            Math.max(1, Math.ceil(completedCount / 2)),
-            Math.floor(completedCount / 2),
-            skillCount > 1 ? 1 : 0,
-            completedCount
-          ],
-          backgroundColor: ["#164234", "#2D6A4F", "#52B788", "#95D5B2"],
-          borderRadius: 8
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: { display: false }
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: { stepSize: 1 }
-        }
-      }
-    }
-  });
-}
-
-renderProfile();
-renderMyAttendance();
-renderActivityChart();

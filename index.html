@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hands Of Hope— Volunteer • Support • Create Impact</title>
+  <title>Hands Of Hope — Volunteer • Support • Create Impact</title>
+  <link rel="stylesheet" href="css/app.css">
   
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,7 +161,7 @@
                 </span>
                 <div>
                   <div class="text-sm font-bold text-[#11221B]">Verified NGO Directory</div>
-                  <div class="text-xs text-gray-500">Browse 1.5K+ partners</div>
+                  <div class="text-xs text-gray-500">Browse verified partners</div>
                 </div>
               </button>
             </div>
@@ -175,7 +176,7 @@
           </button>
           <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
             <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-2 space-y-1">
-              <a href="volunteer-dashboard.html" onclick="if(!sessionStorage.getItem('loggedInVolunteerEmail')) sessionStorage.setItem('loggedInVolunteerEmail', 'ananya@example.com')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-[#E9F5EE] transition-colors flex items-start gap-3">
+              <a href="#" onclick="openVolunteerDashboardLogin(); return false;" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-[#E9F5EE] transition-colors flex items-start gap-3">
                 <span class="w-8 h-8 rounded-lg bg-[#164234] text-white flex items-center justify-center shrink-0 mt-0.5">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                 </span>
@@ -212,7 +213,7 @@
         <a href="#footer-contact" class="py-2 hover:text-[#164234] transition-colors">
           Contact
         </a>
-        <a href="superadmin.html" onclick="sessionStorage.setItem('isSuperAdmin', 'true')" class="font-semibold text-[#164234] hover:underline">Platform Verification Portal</a>
+        <a href="superadmin.html" class="font-semibold text-[#164234] hover:underline">Platform Verification Portal</a>
       </nav>
 
       <!-- Right Utility & Auth Actions -->
@@ -256,7 +257,7 @@
           <svg class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
-          <input id="global-search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="Search opportunities by title, city (e.g., Bengaluru), or cause..." class="w-full pl-11 pr-4 py-3 rounded-full bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234] focus:ring-2 focus:ring-[#164234]/15" />
+          <input id="global-search-input" type="text" aria-label="Search opportunities" oninput="handleSearchInput(this.value)" placeholder="Search opportunities by title, city (e.g., Bengaluru), or cause..." class="w-full pl-11 pr-4 py-3 rounded-full bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234] focus:ring-2 focus:ring-[#164234]/15" />
         </div>
         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
           <button onclick="scrollToOpportunities()" class="px-5 py-3 rounded-full bg-[#164234] text-white text-sm font-semibold hover:bg-[#0F2E24] transition-colors">
@@ -274,7 +275,7 @@
       <a href="#" onclick="resetToHome(event); toggleMobileMenu()" class="block py-2 font-bold text-[#164234]">Home</a>
       <a href="#opportunities-section" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-[#11221B]">Find Opportunities</a>
       <a href="#" onclick="toggleMobileMenu(); openNgoDashboardLogin(); return false;" class="block py-2 font-semibold text-[#11221B]">For NGOs — Admin Dashboard</a>
-      <a href="volunteer-dashboard.html" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-[#11221B]">For Volunteers — My Dashboard</a>
+      <a href="#" onclick="toggleMobileMenu(); openVolunteerDashboardLogin(); return false;" class="block py-2 font-semibold text-[#11221B]">For Volunteers — My Dashboard</a>
       <a href="#impact-about" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-[#11221B]">About</a>
       <a href="#footer-contact" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-[#11221B]">Contact</a>
     </div>
@@ -294,7 +295,7 @@
     <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[63%] h-[340px] sm:h-[420px] lg:h-full order-2 lg:order-none">
       <img
         src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=85"
-        onerror="this.src='https://placehold.co/1200x700/164234/FFFFFF?text=ServeTogether+Volunteers'"
+        onerror="this.src='https://placehold.co/1200x700/164234/FFFFFF?text=Hands+Of+Hope+Volunteers'"
         alt="Smiling volunteer interacting with happy children outdoors"
         class="w-full h-full object-cover object-center hero-photo-blend"
       />
@@ -339,7 +340,7 @@
     <div class="bg-white rounded-2xl shadow-stats border border-gray-100/90 py-5 sm:py-6 px-4 sm:px-8">
       <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-gray-200/80">
         
-        <!-- Stat 1: 10K+ Active Volunteers -->
+        <!-- Stat 1: Registered volunteers -->
         <div class="flex items-center justify-center gap-4 py-3 lg:py-1 px-3">
           <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[#164234] shrink-0">
             <svg class="w-10 h-10" viewBox="0 0 36 36" fill="currentColor">
@@ -352,12 +353,12 @@
             </svg>
           </div>
           <div>
-            <div class="text-[22px] sm:text-[25px] font-extrabold text-[#11221B] leading-tight">10K+</div>
-            <div class="text-[13px] font-medium text-gray-600">Active Volunteers</div>
+            <div id="stat-volunteer-count" class="text-[22px] sm:text-[25px] font-extrabold text-[#11221B] leading-tight">0</div>
+            <div class="text-[13px] font-medium text-gray-600">Registered Volunteers</div>
           </div>
         </div>
 
-        <!-- Stat 2: 1.5K+ Registered NGOs -->
+        <!-- Stat 2: Verified NGOs -->
         <div class="flex items-center justify-center gap-4 py-3 lg:py-1 px-3">
           <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[#164234] shrink-0">
             <svg class="w-10 h-10" viewBox="0 0 36 36" fill="currentColor">
@@ -370,12 +371,12 @@
             </svg>
           </div>
           <div>
-            <div class="text-[22px] sm:text-[25px] font-extrabold text-[#11221B] leading-tight">1.5K+</div>
-            <div class="text-[13px] font-medium text-gray-600">Registered NGOs</div>
+            <div id="stat-ngo-count" class="text-[22px] sm:text-[25px] font-extrabold text-[#11221B] leading-tight">0</div>
+            <div class="text-[13px] font-medium text-gray-600">Verified NGOs</div>
           </div>
         </div>
 
-        <!-- Stat 3: 5K+ Community Projects -->
+        <!-- Stat 3: Published opportunities -->
         <div class="flex items-center justify-center gap-4 py-3 lg:py-1 px-3">
           <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[#164234] shrink-0">
             <svg class="w-10 h-10" viewBox="0 0 36 36" fill="currentColor">
@@ -383,12 +384,12 @@
             </svg>
           </div>
           <div>
-            <div class="text-[22px] sm:text-[25px] font-extrabold text-[#11221B] leading-tight">5K+</div>
-            <div class="text-[13px] font-medium text-gray-600">Community Projects</div>
+            <div id="stat-opportunity-count" class="text-[22px] sm:text-[25px] font-extrabold text-[#11221B] leading-tight">0</div>
+            <div class="text-[13px] font-medium text-gray-600">Open Opportunities</div>
           </div>
         </div>
 
-        <!-- Stat 4: 20+ Cities Covered -->
+        <!-- Stat 4: Cities with available opportunities -->
         <div class="flex items-center justify-center gap-4 py-3 lg:py-1 px-3">
           <div class="w-12 h-12 rounded-xl flex items-center justify-center text-[#164234] shrink-0">
             <svg class="w-10 h-10" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -398,8 +399,8 @@
             </svg>
           </div>
           <div>
-            <div class="text-[22px] sm:text-[25px] font-extrabold text-[#11221B] leading-tight">20+</div>
-            <div class="text-[13px] font-medium text-gray-600">Cities Covered</div>
+            <div id="stat-city-count" class="text-[22px] sm:text-[25px] font-extrabold text-[#11221B] leading-tight">0</div>
+            <div class="text-[13px] font-medium text-gray-600">Cities with Opportunities</div>
           </div>
         </div>
 
@@ -600,19 +601,17 @@
               <path d="M51.5 23.5C52.8 23.8 53.7 25.1 53.4 26.4L50.9 38.2C50.3 41.1 48.6 43.7 46.1 45.4L38.2 50.8C36.8 51.7 35 51.2 34.3 49.7C33.7 48.4 34.2 46.9 35.4 46.1L42.1 41.6C43.5 40.7 44.4 39.2 44.7 37.6L46.1 30.8L40.8 35.5C39.7 36.5 38 36.4 37.1 35.2C36.2 34.1 36.4 32.4 37.5 31.5L47.7 23.9C48.8 23.1 50.2 23.2 51.5 23.5Z" fill="#164234"/>
             </svg>
             <div>
-              <div class="text-lg font-extrabold leading-none">ServeTogether</div>
+              <div class="text-lg font-extrabold leading-none">Hands Of Hope</div>
               <div class="text-[11px] text-gray-500 mt-1">Volunteer &bull; Support &bull; Create Impact</div>
             </div>
           </div>
           <p class="text-sm text-gray-600 leading-relaxed max-w-sm">
-            Bridging compassionate citizens with verified grassroots NGOs across India to build resilient, thriving communities.
+            Connecting volunteers and nonprofit organisations through local community opportunities.
           </p>
           <div class="flex flex-wrap gap-2 pt-1">
-            <span class="px-3 py-1 rounded-full bg-[#E9F5EE] text-[#164234] text-xs font-semibold">Bengaluru</span>
-            <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">Mumbai</span>
-            <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">Delhi NCR</span>
-            <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">Chennai</span>
-            <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">Hyderabad</span>
+            <span class="px-3 py-1 rounded-full bg-[#E9F5EE] text-[#164234] text-xs font-semibold">Local volunteering</span>
+            <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">Community events</span>
+            <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">Volunteer opportunities</span>
           </div>
         </div>
 
@@ -634,18 +633,18 @@
             <li><button onclick="filterByCategory('Tree Plantation'); scrollToOpportunities()" class="hover:text-[#164234] transition-colors">Tree Plantation</button></li>
             <li><button onclick="filterByCategory('Social Welfare'); scrollToOpportunities()" class="hover:text-[#164234] transition-colors">Social Welfare</button></li>
             <li><button onclick="filterByCategory('Education'); scrollToOpportunities()" class="hover:text-[#164234] transition-colors">Child Education</button></li>
-            <li><button onclick="filterByCategory('All'); scrollToOpportunities()" class="hover:text-[#164234] transition-colors">Weekend Drives</button></li>
+            <li><button onclick="filterByCategory('All'); scrollToOpportunities()" class="hover:text-[#164234] transition-colors">All Opportunities</button></li>
           </ul>
         </div>
 
         <!-- Newsletter -->
         <div class="lg:col-span-4 space-y-3">
           <h4 class="text-sm font-bold uppercase tracking-wider text-gray-400">Weekly Impact Digest</h4>
-          <p class="text-sm text-gray-600">Get curated weekend volunteering drives in your city every Thursday.</p>
-          <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-2 pt-1">
-            <input type="email" required placeholder="you@example.com" class="flex-1 px-4 py-2.5 rounded-full bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
-            <button type="submit" class="px-5 py-2.5 rounded-full bg-[#164234] text-white text-sm font-semibold hover:bg-[#0F2E24] transition-colors shrink-0">
-              Subscribe
+          <p class="text-sm text-gray-600">Newsletter delivery is not enabled in this local prototype.</p>
+          <form class="flex gap-2 pt-1">
+            <input type="email" aria-label="Email for weekly digest" disabled placeholder="Unavailable" class="flex-1 px-4 py-2.5 rounded-full bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+            <button type="submit" disabled class="px-5 py-2.5 rounded-full bg-gray-300 text-gray-600 text-sm font-semibold shrink-0 cursor-not-allowed">
+              Coming soon
             </button>
           </form>
         </div>
@@ -653,18 +652,18 @@
       </div>
 
       <div class="mt-10 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-        <p>&copy; 2026 ServeTogether Foundation. All rights reserved.</p>
+        <p>&copy; 2026 Hands Of Hope. Local prototype.</p>
         <div class="flex items-center gap-6">
           <span>Privacy Policy</span>
           <span>Terms of Service</span>
-          <a href="superadmin.html" onclick="sessionStorage.setItem('isSuperAdmin', 'true')" class="font-bold text-[#164234] hover:underline">Platform Verification Portal</a>
+          <a href="superadmin.html" class="font-bold text-[#164234] hover:underline">Platform Verification Portal</a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- ==================== MODAL 1: APPLY TO OPPORTUNITY ==================== -->
-  <div id="apply-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div id="apply-modal" role="dialog" aria-modal="true" aria-labelledby="modal-opp-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-100 animate-[fadeIn_0.2s_ease-out]">
       <div class="relative h-48">
         <img id="modal-opp-img" src="" alt="" class="w-full h-full object-cover" />
@@ -701,16 +700,7 @@
 
         <form id="apply-form" onsubmit="submitVolunteerApplication(event)" class="mt-5 space-y-3">
           <input type="hidden" id="apply-opp-id" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
-              <input id="applicant-name" type="text" required placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Phone / WhatsApp</label>
-              <input id="applicant-phone" type="tel" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
-            </div>
-          </div>
+          <p id="apply-error" role="status" aria-live="polite" class="text-sm text-red-700"></p>
           <div class="pt-2 flex items-center justify-between gap-3">
             <span id="modal-opp-spots" class="text-xs font-semibold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-full"></span>
             <button type="submit" class="px-6 py-3 rounded-full bg-[#164234] text-white text-sm font-bold hover:bg-[#0F2E24] transition-all shadow-md">
@@ -723,18 +713,18 @@
   </div>
 
   <!-- ==================== MODAL 2: NGO PORTAL (REGISTER OR POST CAUSE) ==================== -->
-  <div id="ngo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div id="ngo-modal" role="dialog" aria-modal="true" aria-label="NGO registration and opportunities" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100">
       <div class="flex items-center justify-between pb-4 border-b border-gray-100">
-        <div class="flex gap-2">
-          <button id="tab-ngo-register" onclick="switchNgoTab('register')" class="px-4 py-2 rounded-full text-xs font-bold bg-[#164234] text-white transition-colors">
+        <div class="flex gap-2" role="group" aria-label="NGO actions">
+          <button id="tab-ngo-register" aria-pressed="true" onclick="switchNgoTab('register')" class="px-4 py-2 rounded-full text-xs font-bold bg-[#164234] text-white transition-colors">
             Register NGO
           </button>
-          <button id="tab-ngo-post" onclick="switchNgoTab('post')" class="px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
+          <button id="tab-ngo-post" aria-pressed="false" onclick="switchNgoTab('post')" class="px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
             Post New Opportunity
           </button>
         </div>
-        <button onclick="closeModal('ngo-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">
+        <button type="button" aria-label="Close NGO dialog" onclick="closeModal('ngo-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -742,32 +732,38 @@
       <!-- Tab A: Register Your NGO -->
      <form id="ngo-register-form" onsubmit="handleNgoRegistration(event)" class="mt-5 space-y-4">
         <div>
-          <h3 class="text-xl font-extrabold text-[#11221B]">Partner With Hands Of Hope</h3>
+          <h3 id="ngo-modal-title" class="text-xl font-extrabold text-[#11221B]">Partner With Hands Of Hope</h3>
           <p class="text-xs text-gray-500 mt-1">Submit your 12A/80G registration details for Platform Admin verification.</p>
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Organisation Name</label>
-          <input id="reg-ngo-name" type="text" required placeholder="e.g., Green Earth Bengaluru Trust" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+          <label for="reg-ngo-name" class="block text-xs font-bold text-gray-700 mb-1">Organisation Name</label>
+          <input id="reg-ngo-name" name="name" type="text" required maxlength="120" placeholder="e.g., Green Earth Bengaluru Trust" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Registration / 80G ID</label>
-            <input id="reg-ngo-id" type="text" required placeholder="NGO-KA-2026-884" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+            <label for="reg-ngo-id" class="block text-xs font-bold text-gray-700 mb-1">Registration / 80G ID</label>
+            <input id="reg-ngo-id" name="registrationId" type="text" required maxlength="80" placeholder="NGO-KA-2026-884" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Primary City</label>
-            <input id="reg-ngo-city" type="text" required value="Bengaluru, KA" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+            <label for="reg-ngo-city" class="block text-xs font-bold text-gray-700 mb-1">Primary City</label>
+            <input id="reg-ngo-city" name="city" type="text" required maxlength="100" value="Bengaluru, KA" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Official Contact Email</label>
-            <input id="reg-ngo-email" type="email" required placeholder="contact@yourngo.org" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+            <label for="reg-ngo-email" class="block text-xs font-bold text-gray-700 mb-1">Official Contact Email</label>
+            <input id="reg-ngo-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="contact@yourngo.org" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Verification Document (PDF/Img)</label>
-            <input id="reg-ngo-doc" type="file" accept=".pdf,.jpg,.png" required class="w-full px-3 py-2 rounded-xl bg-[#FAF9F6] border border-gray-200 text-xs text-gray-600" />
+            <label for="reg-ngo-doc" class="block text-xs font-bold text-gray-700 mb-1">Verification Document (PDF/Img)</label>
+            <input id="reg-ngo-doc" name="document" type="file" accept=".pdf,.jpg,.png,application/pdf,image/jpeg,image/png" required aria-describedby="doc-help" class="w-full px-3 py-2 rounded-xl bg-[#FAF9F6] border border-gray-200 text-xs text-gray-600" />
+            <p id="doc-help" class="text-xs text-gray-500 mt-1">PDF, JPG, or PNG; maximum 10 MB. Stored privately for review.</p>
           </div>
+        </div>
+        <div>
+          <label for="reg-ngo-password" class="block text-xs font-bold text-gray-700 mb-1">Create password</label>
+          <input id="reg-ngo-password" name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+          <p class="text-xs text-gray-500 mt-1">Use at least 12 characters.</p>
         </div>
         <button type="submit" class="w-full py-3 rounded-full bg-[#164234] text-white text-sm font-bold hover:bg-[#0F2E24] transition-all">
           Submit Documents for Verification &rarr;
@@ -778,15 +774,15 @@
       <form id="ngo-post-form" onsubmit="handlePostOpportunity(event)" class="hidden mt-5 space-y-4">
         <div>
           <h3 class="text-xl font-extrabold text-[#11221B]">Publish Volunteer Drive</h3>
-          <p class="text-xs text-gray-500 mt-1">Your cause will immediately appear in the Featured Opportunities feed.</p>
+          <p class="text-xs text-gray-500 mt-1">Verified NGOs can publish a drive to the public opportunities list.</p>
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Drive Title</label>
+          <label for="new-opp-title" class="block text-xs font-bold text-gray-700 mb-1">Drive Title</label>
           <input id="new-opp-title" type="text" required placeholder="e.g., Bellandur Lake Restoration" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+            <label for="new-opp-cat" class="block text-xs font-bold text-gray-700 mb-1">Category</label>
             <select id="new-opp-cat" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]">
               <option value="Tree Plantation">Tree Plantation</option>
               <option value="Social Welfare">Social Welfare</option>
@@ -794,19 +790,27 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Location</label>
-            <input id="new-opp-loc" type="text" required value="Bengaluru, KA" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+            <label for="new-opp-loc" class="block text-xs font-bold text-gray-700 mb-1">Location</label>
+            <input id="new-opp-loc" type="text" required maxlength="120" value="Bengaluru, KA" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Date & Time</label>
-            <input id="new-opp-date" type="text" required value="Dec 19, 2026 • 8:30 AM" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+            <label for="new-opp-date" class="block text-xs font-bold text-gray-700 mb-1">Date & Time</label>
+            <input id="new-opp-date" type="datetime-local" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Organising NGO</label>
-            <input id="new-opp-ngo" type="text" required value="Namma Bengaluru Foundation" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+            <label for="new-opp-hours" class="block text-xs font-bold text-gray-700 mb-1">Hours</label>
+            <input id="new-opp-hours" type="number" min="1" max="24" required value="4" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
           </div>
+        </div>
+        <div>
+          <label for="new-opp-spots" class="block text-xs font-bold text-gray-700 mb-1">Volunteer spots</label>
+          <input id="new-opp-spots" type="number" min="1" max="500" required value="20" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+        </div>
+        <div>
+          <label for="new-opp-description" class="block text-xs font-bold text-gray-700 mb-1">Description</label>
+          <textarea id="new-opp-description" required maxlength="2000" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]"></textarea>
         </div>
         <button type="submit" class="w-full py-3 rounded-full bg-[#164234] text-white text-sm font-bold hover:bg-[#0F2E24] transition-all">
           Publish Live Opportunity &rarr;
@@ -816,104 +820,73 @@
   </div>
 
   <!-- ==================== MODAL 3: AUTHENTICATION (LOGIN / SIGN UP) ==================== -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-100">
       <div class="flex items-center justify-between">
-        <span class="px-3 py-1 rounded-full bg-[#E9F5EE] text-[#164234] text-xs font-bold">ServeTogether Account</span>
-        <button onclick="closeModal('auth-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">
+        <span class="px-3 py-1 rounded-full bg-[#E9F5EE] text-[#164234] text-xs font-bold">Hands Of Hope Account</span>
+        <button type="button" aria-label="Close sign-in dialog" onclick="closeModal('auth-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <h3 id="auth-modal-title" class="mt-4 text-2xl font-extrabold text-[#11221B]">Create Your Account</h3>
-      <p id="auth-modal-sub" class="text-xs text-gray-500 mt-1">Join 10,000+ changemakers creating real local impact.</p>
+      <p id="auth-modal-sub" class="text-xs text-gray-500 mt-1">Join your community to create local impact.</p>
 
       <!-- Role Toggle -->
       <div class="mt-4 grid grid-cols-2 gap-2 p-1 rounded-full bg-[#FAF9F6] border border-gray-200">
-        <button type="button" id="role-vol-btn" onclick="setAuthRole('volunteer')" class="py-2 rounded-full text-xs font-bold bg-[#164234] text-white transition-all">
+        <button type="button" id="role-vol-btn" aria-pressed="true" onclick="setAuthRole('volunteer')" class="py-2 rounded-full text-xs font-bold bg-[#164234] text-white transition-all">
           I'm a Volunteer
         </button>
-        <button type="button" id="role-ngo-btn" onclick="setAuthRole('ngo')" class="py-2 rounded-full text-xs font-bold text-gray-600 transition-all">
+        <button type="button" id="role-ngo-btn" aria-pressed="false" onclick="setAuthRole('ngo')" class="py-2 rounded-full text-xs font-bold text-gray-600 transition-all">
           I represent an NGO
         </button>
       </div>
 
-      <form onsubmit="handleAuthSubmit(event)" class="mt-5 space-y-3.5">
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="mt-5 space-y-3.5">
         <div id="auth-name-field">
-          <label class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
-          <input id="auth-name-input" type="text" placeholder="Rohan Kulkarni" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+          <label for="auth-name-input" class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
+          <input id="auth-name-input" type="text" maxlength="120" autocomplete="name" placeholder="Rohan Kulkarni" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Email Address</label>
-          <input type="email" required placeholder="rohan@example.com" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+          <label for="auth-email" class="block text-xs font-bold text-gray-700 mb-1">Email Address</label>
+          <input id="auth-email" type="email" required maxlength="254" autocomplete="email" placeholder="rohan@example.com" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Password</label>
-          <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
+          <label for="auth-password" class="block text-xs font-bold text-gray-700 mb-1">Password</label>
+          <input id="auth-password" type="password" required maxlength="200" autocomplete="current-password" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]" />
         </div>
         <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-full bg-[#164234] text-white text-sm font-bold hover:bg-[#0F2E24] transition-all mt-2">
           Create Account
         </button>
+        <p id="auth-error" role="alert" aria-live="polite" class="text-sm text-red-700"></p>
       </form>
+      <button type="button" id="auth-mode-toggle" onclick="toggleAuthMode()" class="mt-4 text-sm font-semibold text-[#164234] underline">Already have an account? Sign in</button>
     </div>
   </div>
 
   <!-- ==================== MODAL 4: VERIFIED NGO DIRECTORY ==================== -->
-  <div id="verified-ngos-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div id="verified-ngos-modal" role="dialog" aria-modal="true" aria-labelledby="verified-ngos-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-gray-100 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-4 border-b border-gray-100">
         <div>
-          <h3 class="text-xl font-extrabold text-[#11221B]">Verified NGO Partners</h3>
-          <p class="text-xs text-gray-500 mt-0.5">100% vetted 12A/80G compliant organisations in Bengaluru & beyond</p>
+          <h3 id="verified-ngos-title" class="text-xl font-extrabold text-[#11221B]">Verified NGO Partners</h3>
+          <p class="text-xs text-gray-500 mt-0.5">Organisations whose registration documents have been reviewed</p>
         </div>
         <button onclick="closeModal('verified-ngos-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-gray-100">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#DDF2E4] text-[#164234] text-[11px] font-bold">Environment</span>
-            <span class="text-xs font-bold text-[#164234]">&#10003; Verified</span>
-          </div>
-          <h4 class="mt-2.5 font-bold text-[#11221B]">Hasiru Dala Green Trust</h4>
-          <p class="text-xs text-gray-500 mt-1">Urban afforestation, lake rejuvenation, and zero-waste ward drives across Bengaluru.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-gray-100">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#E1ECFA] text-blue-900 text-[11px] font-bold">Social Welfare</span>
-            <span class="text-xs font-bold text-[#164234]">&#10003; Verified</span>
-          </div>
-          <h4 class="mt-2.5 font-bold text-[#11221B]">Akshaya Annapurna Collective</h4>
-          <p class="text-xs text-gray-500 mt-1">Weekend community kitchens and surplus food rescue serving 12,000+ meals monthly.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-gray-100">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#EBE4FA] text-indigo-900 text-[11px] font-bold">Education</span>
-            <span class="text-xs font-bold text-[#164234]">&#10003; Verified</span>
-          </div>
-          <h4 class="mt-2.5 font-bold text-[#11221B]">Vidya Setu Learning Foundation</h4>
-          <p class="text-xs text-gray-500 mt-1">After-school STEM mentoring, English literacy, and art workshops for government schools.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-gray-100">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#FBEAD1] text-amber-900 text-[11px] font-bold">Civic Action</span>
-            <span class="text-xs font-bold text-[#164234]">&#10003; Verified</span>
-          </div>
-          <h4 class="mt-2.5 font-bold text-[#11221B]">Ugly Indian Civic Volunteers</h4>
-          <p class="text-xs text-gray-500 mt-1">Spot-fixing streets, painted murals, and neighbourhood cleanliness drives.</p>
-        </div>
-      </div>
+      <div id="verified-ngo-list" aria-live="polite" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">Loading verified partners…</div>
     </div>
   </div>
 
   <!-- ==================== DRAWER: VOLUNTEER IMPACT & SAVED OPPORTUNITIES ==================== -->
-  <div id="dashboard-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/40 backdrop-blur-xs">
+  <div id="dashboard-drawer" role="dialog" aria-modal="true" aria-labelledby="dashboard-drawer-title" aria-hidden="true" class="fixed inset-0 z-50 hidden justify-end bg-black/40 backdrop-blur-xs">
     <div class="bg-white w-full max-w-md h-full p-6 sm:p-7 flex flex-col justify-between shadow-2xl overflow-y-auto">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-gray-100">
           <div>
-            <h3 class="text-xl font-extrabold text-[#11221B]">My Volunteer Impact</h3>
+            <h3 id="dashboard-drawer-title" class="text-xl font-extrabold text-[#11221B]">My Volunteer Impact</h3>
             <p class="text-xs text-gray-500">Saved causes & confirmed registrations</p>
           </div>
           <button onclick="closeModal('dashboard-drawer')" class="w-9 h-9 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">
@@ -957,617 +930,14 @@
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-[#11221B] text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-[#11221B] text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
     <span class="w-6 h-6 rounded-full bg-[#164234] text-emerald-300 flex items-center justify-center shrink-0">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
     </span>
     <span id="toast-message">Action completed!</span>
   </div>
 
-  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
-  <script>
-    // Initial Authentic Opportunities Dataset (First 3 match reference image exact details)
-    const opportunities = [
-      {
-        id: 1,
-        title: "Green Bengaluru Initiative",
-        category: "Tree Plantation",
-        badgeBg: "bg-[#65A366]",
-        badgeText: "text-white",
-        location: "Bengaluru, KA",
-        date: "Nov 29, 2026 • 9:00 AM",
-        ngo: "Hasiru Dala Green Trust",
-        hours: 4,
-        spots: 14,
-        image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=85",
-        description: "Join fellow eco-volunteers in planting 500 native saplings across Cubbon Park periphery and Hebbal greenbelt. Saplings, gloves, and refreshments provided."
-      },
-      {
-        id: 2,
-        title: "Food Donation Drive",
-        category: "Social Welfare",
-        badgeBg: "bg-[#88B4E7]",
-        badgeText: "text-[#102A4C]",
-        location: "Bengaluru, KA",
-        date: "Dec 5, 2026 • 10:00 AM",
-        ngo: "Akshaya Annapurna Collective",
-        hours: 3,
-        spots: 9,
-        image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=85",
-        description: "Help sort, pack, and distribute nutritious dry-ration and fresh produce boxes to 300+ underserved families in Indiranagar and Koramangala."
-      },
-      {
-        id: 3,
-        title: "Teach for a Cause",
-        category: "Education",
-        badgeBg: "bg-[#B69DF8]",
-        badgeText: "text-[#23144D]",
-        location: "Bengaluru, KA",
-        date: "Dec 12, 2026 • 4:00 PM",
-        ngo: "Vidya Setu Learning Foundation",
-        hours: 3,
-        spots: 6,
-        image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=85",
-        description: "Mentor primary school children in creative storytelling, foundational math, and hands-on science crafts at our community learning center."
-      },
-      {
-        id: 4,
-        title: "Ulsoor Lake Cleanup Drive",
-        category: "Tree Plantation",
-        badgeBg: "bg-[#65A366]",
-        badgeText: "text-white",
-        location: "Bengaluru, KA",
-        date: "Dec 14, 2026 • 7:30 AM",
-        ngo: "Friends of Lakes Bengaluru",
-        hours: 4,
-        spots: 22,
-        image: "https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=800&q=85",
-        description: "Restore shoreline biodiversity by clearing invasive weeds, segregating plastic waste, and planting lakeside wetland reeds."
-      },
-      {
-        id: 5,
-        title: "Winter Blanket Distribution",
-        category: "Social Welfare",
-        badgeBg: "bg-[#88B4E7]",
-        badgeText: "text-[#102A4C]",
-        location: "Bengaluru, KA",
-        date: "Dec 18, 2026 • 6:30 PM",
-        ngo: "Karuna Shelter Network",
-        hours: 3,
-        spots: 11,
-        image: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=800&q=85",
-        description: "Evening outreach drive distributing warm fleece blankets and hygiene kits to homeless elders and night-shift workers."
-      },
-      {
-        id: 6,
-        title: "Digital Literacy for Youth",
-        category: "Education",
-        badgeBg: "bg-[#B69DF8]",
-        badgeText: "text-[#23144D]",
-        location: "Bengaluru, KA",
-        date: "Dec 20, 2026 • 11:00 AM",
-        ngo: "CodeForChange India",
-        hours: 4,
-        spots: 8,
-        image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=85",
-        description: "Introduce high-school students from low-income backgrounds to basic computer skills, internet safety, and career guidance."
-      }
-    ];
-
-    // Application State
-    let selectedCategory = 'All';
-    let searchQuery = '';
-    let showAllOpportunities = false;
-    let bookmarkedIds = new Set([1]);
-    let appliedIds = new Set();
-
-    // Render Opportunity Cards
-    function renderOpportunities() {
-      const grid = document.getElementById('opportunities-grid');
-      
-      let filtered = opportunities.filter(opp => {
-        const matchesCat = selectedCategory === 'All' || opp.category === selectedCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesQuery = !q || 
-          opp.title.toLowerCase().includes(q) || 
-          opp.location.toLowerCase().includes(q) || 
-          opp.category.toLowerCase().includes(q) ||
-          opp.ngo.toLowerCase().includes(q);
-        return matchesCat && matchesQuery;
-      });
-
-      // Default view displays 3 cards side-by-side with the Join Our Mission card
-      const visibleList = (showAllOpportunities || selectedCategory !== 'All' || searchQuery.trim() !== '') 
-        ? filtered 
-        : filtered.slice(0, 3);
-
-      if (visibleList.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-gray-100">
-            <p class="text-base font-bold text-[#11221B]">No matching opportunities found</p>
-            <p class="text-sm text-gray-500 mt-1">Try clearing your search filter or exploring all causes.</p>
-            <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-[#164234] text-white text-xs font-bold">Reset Filters</button>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = visibleList.map(opp => {
-        const isSaved = bookmarkedIds.has(opp.id);
-        const isApplied = appliedIds.has(opp.id);
-
-        return `
-          <article class="bg-white rounded-2xl border border-gray-200/80 shadow-card hover:shadow-card-hover transition-all duration-300 overflow-hidden flex flex-row min-h-[242px] group">
-            <!-- Left Vertical Thumbnail Image (36% width matching reference) -->
-            <div class="w-[36%] shrink-0 relative overflow-hidden bg-gray-100">
-              <img 
-                src="${opp.image}" 
-                onerror="this.src='https://placehold.co/400x500/164234/FFFFFF?text=${encodeURIComponent(opp.category)}'"
-                alt="${opp.title}" 
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-
-            <!-- Right Details Content (64% width) -->
-            <div class="w-[64%] p-4 sm:p-4.5 flex flex-col justify-between">
-              <div>
-                <!-- Top Row: Category Pill + Bookmark Icon -->
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide ${opp.badgeBg} ${opp.badgeText}">
-                    ${opp.category}
-                  </span>
-                  <button 
-                    onclick="toggleBookmark(${opp.id})" 
-                    aria-label="Bookmark opportunity"
-                    class="p-1.5 rounded-lg text-gray-600 hover:text-[#164234] hover:bg-gray-100 transition-colors"
-                  >
-                    <svg class="w-4 h-4 ${isSaved ? 'fill-[#164234] text-[#164234]' : 'fill-none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-                    </svg>
-                  </button>
-                </div>
-
-                <!-- Opportunity Title -->
-                <h3 class="mt-2.5 text-[16px] sm:text-[17px] font-extrabold text-[#11221B] leading-snug line-clamp-2">
-                  ${opp.title}
-                </h3>
-
-                <!-- Location & Date Metadata -->
-                <div class="mt-2.5 space-y-1.5 text-[12.5px] text-gray-600">
-                  <div class="flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <span class="truncate">${opp.location}</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    <span class="truncate">${opp.date}</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Bottom Right CTA Button -->
-              <div class="mt-4 flex justify-end">
-                ${isApplied 
-                  ? `<span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#DDF2E4] text-[#164234] text-[12.5px] font-bold">
-                      <span>&#10003; Applied</span>
-                    </span>`
-                  : `<button onclick="openApplyModal(${opp.id})" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#164234] text-white text-[12.5px] font-semibold hover:bg-[#0F2E24] transition-all shadow-xs group/btn">
-                      <span>Apply Now</span>
-                      <svg class="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                      </svg>
-                    </button>`
-                }
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      updateDashboardCounts();
-    }
-
-    // Category Filtering
-    function filterByCategory(category) {
-      selectedCategory = category;
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        if (btn.dataset.cat === category) {
-          btn.className = 'cat-pill active px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#164234] text-white transition-all';
-        } else {
-          btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 border border-gray-200 hover:border-[#164234] transition-all';
-        }
-      });
-      renderOpportunities();
-    }
-
-    function toggleViewAll() {
-      showAllOpportunities = !showAllOpportunities;
-      document.getElementById('view-all-text').textContent = showAllOpportunities ? 'Show Featured' : 'View All';
-      renderOpportunities();
-    }
-
-    function resetFilters() {
-      selectedCategory = 'All';
-      searchQuery = '';
-      showAllOpportunities = false;
-      const searchInput = document.getElementById('global-search-input');
-      if (searchInput) searchInput.value = '';
-      document.getElementById('view-all-text').textContent = 'View All';
-      filterByCategory('All');
-    }
-
-    function resetToHome(e) {
-      if (e) e.preventDefault();
-      resetFilters();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Bookmark Toggle
-    function toggleBookmark(id) {
-      if (bookmarkedIds.has(id)) {
-        bookmarkedIds.delete(id);
-        showToast('Removed from saved opportunities');
-      } else {
-        bookmarkedIds.add(id);
-        showToast('Saved to your volunteer bookmarks');
-      }
-      renderOpportunities();
-    }
-
-    // Apply Modal Workflow
-    function openApplyModal(id) {
-      const opp = opportunities.find(o => o.id === id);
-      if (!opp) return;
-
-      document.getElementById('apply-opp-id').value = opp.id;
-      document.getElementById('modal-opp-img').src = opp.image;
-      document.getElementById('modal-opp-title').textContent = opp.title;
-      document.getElementById('modal-opp-ngo').innerHTML = `<span>Organised by ${opp.ngo}</span> <span class="text-xs px-2 py-0.5 rounded-full bg-[#DDF2E4]">&#10003; Verified NGO</span>`;
-      document.getElementById('modal-opp-hours').textContent = `+${opp.hours} Hrs`;
-      document.getElementById('modal-opp-location').textContent = opp.location;
-      document.getElementById('modal-opp-date').textContent = opp.date;
-      document.getElementById('modal-opp-desc').textContent = opp.description;
-      document.getElementById('modal-opp-spots').textContent = `${opp.spots} volunteer spots remaining`;
-
-      const badge = document.getElementById('modal-opp-badge');
-      badge.textContent = opp.category;
-      badge.className = `absolute bottom-4 left-5 px-3.5 py-1 rounded-full text-xs font-bold shadow-sm ${opp.badgeBg} ${opp.badgeText}`;
-
-      openModal('apply-modal');
-    }
-
-    function submitVolunteerApplication(e) {
-      e.preventDefault();
-      const id = Number(document.getElementById('apply-opp-id').value);
-      const name = document.getElementById('applicant-name').value.trim();
-      const opp = opportunities.find(o => o.id === id);
-
-      if (opp && !appliedIds.has(id)) {
-        appliedIds.add(id);
-        if (opp.spots > 1) opp.spots -= 1;
-      }
-
-      closeModal('apply-modal');
-      renderOpportunities();
-      showToast(`Confirmed! ${name || 'You'} registered for "${opp.title}"`);
-    }
-
-    // NGO Modal & Live Opportunity Creation
-    function openNgoModal(tab) {
-      switchNgoTab(tab || 'register');
-      openModal('ngo-modal');
-    }
-
-    function switchNgoTab(tab) {
-      const regForm = document.getElementById('ngo-register-form');
-      const postForm = document.getElementById('ngo-post-form');
-      const regBtn = document.getElementById('tab-ngo-register');
-      const postBtn = document.getElementById('tab-ngo-post');
-
-      if (tab === 'register') {
-        regForm.classList.remove('hidden');
-        postForm.classList.add('hidden');
-        regBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-[#164234] text-white transition-colors';
-        postBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors';
-      } else {
-        regForm.classList.add('hidden');
-        postForm.classList.remove('hidden');
-        postBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-[#164234] text-white transition-colors';
-        regBtn.className = 'px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors';
-      }
-    }
-
-  function handleNgoRegistration(e) {
-      e.preventDefault();
-      const orgName = document.getElementById('reg-ngo-name').value.trim();
-      const regId = document.getElementById('reg-ngo-id').value.trim();
-      const city = document.getElementById('reg-ngo-city').value.trim();
-      const email = document.getElementById('reg-ngo-email').value.trim().toLowerCase();
-      const docInput = document.getElementById('reg-ngo-doc');
-      const docName = docInput && docInput.files[0] ? docInput.files[0].name : '80G_Certificate.pdf';
-
-      const applications = JSON.parse(localStorage.getItem('ngo_applications') || '[]');
-      applications.unshift({
-        id: 'app-' + Date.now(),
-        name: orgName,
-        regId: regId,
-        city: city,
-        email: email,
-        documentName: docName,
-        submittedAt: new Date().toLocaleDateString(),
-        status: 'Pending'
-      });
-      localStorage.setItem('ngo_applications', JSON.stringify(applications));
-
-      const ngoAccounts = JSON.parse(localStorage.getItem('ngo_accounts') || '{}');
-      ngoAccounts[email] = orgName;
-      localStorage.setItem('ngo_accounts', JSON.stringify(ngoAccounts));
-
-      sessionStorage.setItem('isAdminAuthenticated', 'true');
-      sessionStorage.setItem('activeNgoName', orgName);
-      window.location.href = 'admin-dashboard.html';
-    }
-    function handlePostOpportunity(e) {
-      e.preventDefault();
-      const title = document.getElementById('new-opp-title').value.trim();
-      const category = document.getElementById('new-opp-cat').value;
-      const location = document.getElementById('new-opp-loc').value.trim();
-      const date = document.getElementById('new-opp-date').value.trim();
-      const ngo = document.getElementById('new-opp-ngo').value.trim();
-
-      const styleMap = {
-        'Tree Plantation': {
-          bg: 'bg-[#65A366]',
-          text: 'text-white',
-          img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=85'
-        },
-        'Social Welfare': {
-          bg: 'bg-[#88B4E7]',
-          text: 'text-[#102A4C]',
-          img: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=85'
-        },
-        'Education': {
-          bg: 'bg-[#B69DF8]',
-          text: 'text-[#23144D]',
-          img: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=85'
-        }
-      };
-
-      const style = styleMap[category] || styleMap['Tree Plantation'];
-
-      opportunities.unshift({
-        id: Date.now(),
-        title,
-        category,
-        badgeBg: style.bg,
-        badgeText: style.text,
-        location,
-        date,
-        ngo,
-        hours: 4,
-        spots: 20,
-        image: style.img,
-        description: `Community-led ${category.toLowerCase()} initiative organised by ${ngo} in ${location}.`
-      });
-
-      closeModal('ngo-modal');
-      filterByCategory('All');
-      scrollToOpportunities();
-      showToast(`"${title}" is now live in Featured Opportunities!`);
-    }
-
-    // Auth Modal
-    function openAuthModal(mode) {
-      const title = document.getElementById('auth-modal-title');
-      const sub = document.getElementById('auth-modal-sub');
-      const nameField = document.getElementById('auth-name-field');
-      const submitBtn = document.getElementById('auth-submit-btn');
-
-      if (mode === 'login') {
-        title.textContent = 'Welcome Back';
-        sub.textContent = 'Sign in to manage your volunteer drives and impact hours.';
-        nameField.classList.add('hidden');
-        submitBtn.textContent = 'Sign In';
-      } else {
-        title.textContent = 'Create Your Account';
-        sub.textContent = 'Join 10,000+ changemakers creating real local impact.';
-        nameField.classList.remove('hidden');
-        submitBtn.textContent = 'Create Account';
-      }
-      openModal('auth-modal');
-    }
-
-    function openNgoDashboardLogin() {
-      setAuthRole('ngo');
-      openAuthModal('login');
-    }
-
-   let selectedAuthRole = 'volunteer';
-
-    function setAuthRole(role) {
-      selectedAuthRole = role;
-      const volBtn = document.getElementById('role-vol-btn');
-      const ngoBtn = document.getElementById('role-ngo-btn');
-      if (role === 'volunteer') {
-        volBtn.className = 'py-2 rounded-full text-xs font-bold bg-[#164234] text-white transition-all';
-        ngoBtn.className = 'py-2 rounded-full text-xs font-bold text-gray-600 transition-all';
-      } else {
-        ngoBtn.className = 'py-2 rounded-full text-xs font-bold bg-[#164234] text-white transition-all';
-        volBtn.className = 'py-2 rounded-full text-xs font-bold text-gray-600 transition-all';
-      }
-    }
-
-   function handleAuthSubmit(e) {
-  e.preventDefault();
-  const email = e.target.querySelector('input[type="email"]').value.trim().toLowerCase();
-  const nameInput = document.getElementById('auth-name-input');
-  const typedName = nameInput ? nameInput.value.trim() : '';
-
-  if (selectedAuthRole === 'ngo') {
-    const ngoAccounts = JSON.parse(localStorage.getItem('ngo_accounts') || '{}');
-    const orgName = typedName || ngoAccounts[email] || 'Registered NGO';
-    if (typedName) {
-      ngoAccounts[email] = typedName;
-      localStorage.setItem('ngo_accounts', JSON.stringify(ngoAccounts));
-    }
-    sessionStorage.setItem('isAdminAuthenticated', 'true');
-    sessionStorage.setItem('activeNgoName', orgName);
-    window.location.href = 'admin-dashboard.html';
-  } else {
-    // Save volunteer profile in localStorage so Full Name persists
-    const volunteers = JSON.parse(localStorage.getItem('ngo_volunteers') || '[]');
-    let existing = volunteers.find((v) => v.email.toLowerCase() === email);
-
-    if (!existing) {
-      existing = {
-        id: 'v-' + Date.now(),
-        name: typedName || email.split('@')[0],
-        email: email,
-        phone: '9876543210',
-        city: 'Bengaluru',
-        skills: ['General Volunteer'],
-        participated: [],
-        latestUpdate: 'Joined Hands Of Hope'
-      };
-      volunteers.push(existing);
-    } else if (typedName) {
-      existing.name = typedName;
-    }
-
-    localStorage.setItem('ngo_volunteers', JSON.stringify(volunteers));
-    sessionStorage.setItem('loggedInVolunteerEmail', email);
-    sessionStorage.setItem('loggedInVolunteerName', existing.name);
-    window.location.href = 'volunteer-dashboard.html';
-  }
-}
-
-    // Dashboard Drawer
-    function openDashboardDrawer() {
-      updateDashboardCounts();
-      const drawer = document.getElementById('dashboard-drawer');
-      drawer.classList.remove('hidden');
-      drawer.classList.add('flex');
-    }
-
-    function updateDashboardCounts() {
-      document.getElementById('nav-saved-count').textContent = bookmarkedIds.size + appliedIds.size;
-      document.getElementById('dash-applied-count').textContent = appliedIds.size;
-
-      let totalHours = 0;
-      const appliedListEl = document.getElementById('dash-applied-list');
-      if (appliedIds.size === 0) {
-        appliedListEl.innerHTML = '<p class="text-xs italic">You haven\'t applied to any drives yet.</p>';
-      } else {
-        const items = Array.from(appliedIds).map(id => opportunities.find(o => o.id === id)).filter(Boolean);
-        appliedListEl.innerHTML = items.map(opp => {
-          totalHours += opp.hours;
-          return `
-            <div class="p-3 rounded-xl bg-[#FAF9F6] border border-gray-100 flex items-center justify-between gap-2">
-              <div>
-                <div class="font-bold text-[#11221B] text-xs">${opp.title}</div>
-                <div class="text-[11px] text-gray-500">${opp.date}</div>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-[#DDF2E4] text-[#164234] text-[11px] font-bold">+${opp.hours}h</span>
-            </div>
-          `;
-        }).join('');
-      }
-      document.getElementById('dash-hours-count').textContent = `${totalHours} hrs`;
-
-      const savedListEl = document.getElementById('dash-saved-list');
-      if (bookmarkedIds.size === 0) {
-        savedListEl.innerHTML = '<p class="text-xs italic">Tap the bookmark icon on any card to save it for later.</p>';
-      } else {
-        const items = Array.from(bookmarkedIds).map(id => opportunities.find(o => o.id === id)).filter(Boolean);
-        savedListEl.innerHTML = items.map(opp => `
-          <div class="p-3 rounded-xl bg-[#FAF9F6] border border-gray-100 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-bold text-[#11221B] text-xs">${opp.title}</div>
-              <div class="text-[11px] text-gray-500">${opp.location}</div>
-            </div>
-            <button onclick="closeModal('dashboard-drawer'); openApplyModal(${opp.id})" class="px-3 py-1 rounded-full bg-[#164234] text-white text-[11px] font-bold">
-              Apply
-            </button>
-          </div>
-        `).join('');
-      }
-    }
-
-    // Verified NGOs Directory Modal
-    function openVerifiedNgosModal() {
-      openModal('verified-ngos-modal');
-    }
-
-    // Search & Navigation Helpers
-    function toggleSearchOverlay() {
-      const el = document.getElementById('search-overlay');
-      el.classList.toggle('hidden');
-      if (!el.classList.contains('hidden')) {
-        document.getElementById('global-search-input').focus();
-      }
-    }
-
-    function handleSearchInput(val) {
-      searchQuery = val;
-      renderOpportunities();
-    }
-
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    function scrollToOpportunities() {
-      const target = document.getElementById('opportunities-section');
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function handleNewsletterSubmit(e) {
-      e.preventDefault();
-      e.target.reset();
-      showToast('Subscribed to the Weekly Impact Digest!');
-    }
-
-    // Generic Modal Helpers
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    // Close modals when clicking outside backdrop
-    ['apply-modal', 'ngo-modal', 'auth-modal', 'verified-ngos-modal', 'dashboard-drawer'].forEach(id => {
-      document.getElementById(id).addEventListener('click', function(e) {
-        if (e.target === this) closeModal(id);
-      });
-    });
-
-    // Toast Notification
-    let toastTimeout;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = msg;
-      toast.classList.remove('translate-y-24', 'opacity-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('translate-y-24', 'opacity-0');
-      }, 3400);
-    }
-
-    // Initialize Page
-    window.addEventListener('DOMContentLoaded', () => {
-      renderOpportunities();
-    });
-  </script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

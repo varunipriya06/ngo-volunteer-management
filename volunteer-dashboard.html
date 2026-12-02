@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="volunteerDashboardTitle">Volunteer Dashboard — Hands Of Hope</title>
+  <link rel="stylesheet" href="css/app.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -52,6 +53,7 @@
   </header>
 
   <main class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
+    <p id="volunteer-status" role="status" aria-live="polite" class="text-sm text-red-700"></p>
 
     <!-- 3-Card Impact Summary Strip -->
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -60,7 +62,7 @@
         <div id="vol-stat-events" class="text-3xl font-extrabold text-[#11221B] mt-1">0</div>
       </div>
       <div class="bg-[#FBEAD1] rounded-2xl p-5">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#784415]/80">Verified Impact Hours</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-[#784415]/80">Confirmed Impact Hours</div>
         <div id="vol-stat-hours" class="text-3xl font-extrabold text-[#11221B] mt-1">0 hrs</div>
       </div>
       <div class="bg-[#E1ECFA] rounded-2xl p-5">
@@ -83,7 +85,7 @@
 
       <section class="lg:col-span-7 bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-7 shadow-xs">
         <h2 class="text-xl font-extrabold text-[#11221B] mb-4" data-i18n="volActivityChartHeading">Participation &amp; Activity Graph</h2>
-        <canvas id="activityChart" height="150"></canvas>
+        <canvas id="activityChart" height="150" role="img" aria-label="Confirmed volunteer hours by opportunity category"></canvas>
       </section>
     </div>
 
@@ -94,10 +96,12 @@
           <h2 class="text-xl font-extrabold text-[#11221B]" data-i18n="volAttendanceHeading">My Event Attendance &amp; QR Check-In</h2>
           <p class="text-xs text-gray-500 mt-0.5">Verify your attendance on-site using the coordinator's QR pass code</p>
         </div>
-        <form id="qrCheckInForm" class="flex gap-2 w-full md:w-auto">
+        <form id="qrCheckInForm" class="flex gap-2 w-full md:w-auto" aria-label="Check in to an opportunity">
           <input
             type="text"
             id="checkInCodeInput"
+            aria-label="Event check-in code"
+            autocomplete="off"
             placeholder="Code (e.g., CHK-LAKECL-2026)"
             required
             class="flex-1 md:w-64 px-4 py-2.5 rounded-full bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]"
@@ -125,6 +129,7 @@
 
   </main>
 
+  <script src="js/api.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/volunteer.js"></script>
 </body>

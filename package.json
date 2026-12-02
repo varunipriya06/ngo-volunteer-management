@@ -1,0 +1,22 @@
+{
+  "name": "hands-of-hope-volunteer-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Volunteer and NGO management platform",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "create-superadmin": "node server/create-superadmin.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2"
+  }
+}

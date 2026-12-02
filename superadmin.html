@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Platform Verification Portal — Hands Of Hope</title>
+  <link rel="stylesheet" href="css/app.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -30,10 +31,32 @@
       <a href="index.html" class="px-5 py-2 rounded-full border border-[#164234]/40 text-xs font-bold text-[#11221B] hover:bg-[#164234] hover:text-white transition-all">
         &larr; Back to Portal
       </a>
+      <button id="superadmin-logout" type="button" class="hidden px-5 py-2 rounded-full border border-[#164234]/40 text-xs font-bold text-[#11221B] hover:bg-[#164234] hover:text-white transition-all">Sign out</button>
     </div>
   </header>
 
-  <main class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
+  <section id="superadmin-login" class="max-w-lg mx-auto px-4 py-10">
+    <div class="bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-8 shadow-xs">
+      <h1 class="text-2xl font-extrabold text-[#11221B]">Platform administrator sign-in</h1>
+      <p class="mt-2 text-sm text-gray-600">This area is restricted to platform administrators.</p>
+      <form id="superadmin-login-form" class="mt-5 space-y-4">
+        <div>
+          <label for="superadmin-email" class="block text-xs font-bold text-gray-700 mb-1">Email</label>
+          <input id="superadmin-email" type="email" required autocomplete="username" maxlength="254" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+        </div>
+        <div>
+          <label for="superadmin-password" class="block text-xs font-bold text-gray-700 mb-1">Password</label>
+          <input id="superadmin-password" type="password" required autocomplete="current-password" maxlength="200" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-[#164234] text-white text-sm font-bold">Sign in</button>
+        <p id="superadmin-auth-status" role="alert" aria-live="polite" class="text-sm text-red-700"></p>
+      </form>
+      <p class="mt-4 text-xs text-gray-500">For first-time setup, create the initial administrator from the project folder using <code>npm run create-superadmin -- admin@example.org</code>.</p>
+    </div>
+  </section>
+
+  <main id="superadmin-main" class="hidden max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
+    <p id="sa-status" role="status" aria-live="polite" class="text-sm text-red-700"></p>
 
     <!-- KPI Summary Strip -->
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -65,7 +88,7 @@
               <th class="px-5 py-3.5">NGO Name</th>
               <th class="px-5 py-3.5">80G / Reg ID</th>
               <th class="px-5 py-3.5">City &amp; Email</th>
-              <th class="px-5 py-3.5">Submitted Document</th>
+              <th class="px-5 py-3.5">Review Document</th>
               <th class="px-5 py-3.5">Status</th>
               <th class="px-5 py-3.5 text-right">Verification Decision</th>
             </tr>
@@ -77,90 +100,7 @@
 
   </main>
 
-  <script>
-    if (sessionStorage.getItem('isSuperAdmin') !== 'true') {
-      window.location.replace('index.html');
-    }
-
-    function getApplications() {
-      try {
-        const apps = JSON.parse(localStorage.getItem('ngo_applications') || '[]');
-        return Array.isArray(apps) ? apps : [];
-      } catch (error) {
-        console.error('Could not read NGO applications:', error);
-        return [];
-      }
-    }
-
-    function escapeHtml(value) {
-      const element = document.createElement('span');
-      element.textContent = value == null ? '' : String(value);
-      return element.innerHTML;
-    }
-
-    function escapeAttribute(value) {
-      return escapeHtml(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    function renderApplications() {
-      const apps = getApplications();
-      const tbody = document.getElementById('applicationsTableBody');
-
-      document.getElementById('sa-pending').textContent = apps.filter(a => a.status === 'Pending').length;
-      document.getElementById('sa-verified').textContent = apps.filter(a => a.status === 'Verified').length;
-      document.getElementById('sa-total').textContent = apps.length;
-      if (apps.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-sm text-gray-400">No NGO applications submitted yet.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = apps.map(app => {
-        const appId = escapeAttribute(app.id);
-        const badge = app.status === 'Verified'
-          ? '<span class="px-3 py-1 rounded-full bg-[#DDF2E4] text-[#164234] text-xs font-bold">✓ Verified</span>'
-          : app.status === 'Rejected'
-          ? '<span class="px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold">✕ Rejected</span>'
-          : '<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">⏳ Pending</span>';
-
-        return `
-          <tr class="hover:bg-[#FAF9F6] transition-colors">
-            <td class="px-5 py-4 font-bold text-[#11221B]">${escapeHtml(app.name)}</td>
-            <td class="px-5 py-4 text-xs font-mono font-semibold text-gray-700">${escapeHtml(app.regId)}</td>
-            <td class="px-5 py-4 text-sm text-gray-600">${escapeHtml(app.city)}<br><span class="text-xs text-gray-400">${escapeHtml(app.email)}</span></td>
-            <td class="px-5 py-4">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-xs font-semibold text-[#164234]">
-                📄 ${escapeHtml(app.documentName)}
-              </span>
-            </td>
-            <td class="px-5 py-4">${badge}</td>
-            <td class="px-5 py-4 text-right space-x-2">
-              <button data-id="${appId}" onclick="updateAppStatus(this.dataset.id, 'Verified')" class="px-3.5 py-1.5 rounded-full bg-[#164234] text-white text-xs font-bold hover:bg-[#0F2E24] transition-colors">
-                Approve
-              </button>
-              <button data-id="${appId}" onclick="updateAppStatus(this.dataset.id, 'Rejected')" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-gray-600 text-xs font-bold hover:bg-red-50 hover:text-red-700 transition-colors">
-                Reject
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function updateAppStatus(id, newStatus) {
-      const apps = getApplications();
-      const idx = apps.findIndex(a => a.id === id);
-      if (idx !== -1) {
-        apps[idx].status = newStatus;
-        localStorage.setItem('ngo_applications', JSON.stringify(apps));
-        renderApplications();
-      }
-    }
-
-    window.addEventListener('storage', (event) => {
-      if (event.key === 'ngo_applications') renderApplications();
-    });
-
-    renderApplications();
-  </script>
+  <script src="js/api.js"></script>
+  <script src="js/superadmin.js"></script>
 </body>
 </html>

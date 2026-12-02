@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="adminDashboardTitle">Admin Control Panel — Hands Of Hope</title>
+  <link rel="stylesheet" href="css/app.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -56,6 +57,8 @@
   </header>
 
   <main class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
+    <div id="verification-notice" role="status" aria-live="polite" class="hidden rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900"></div>
+    <div id="admin-status" role="status" aria-live="polite" class="empty:hidden"></div>
 
     <!-- 4-Card KPI Summary Strip -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -237,31 +240,31 @@
   </main>
 
   <!-- MODAL: Record Attendance -->
-  <div id="attendance-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div id="attendance-modal" role="dialog" aria-modal="true" aria-labelledby="attendance-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-gray-100">
       <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-        <h3 class="text-lg font-extrabold text-[#11221B]">Record Attendance &amp; Update</h3>
-        <button onclick="closeAdminModal('attendance-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">&times;</button>
+        <h3 id="attendance-modal-title" class="text-lg font-extrabold text-[#11221B]">Record Attendance &amp; Update</h3>
+        <button type="button" aria-label="Close attendance dialog" onclick="closeAdminModal('attendance-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">&times;</button>
       </div>
       <form id="attendanceForm" class="mt-4 space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Select Volunteer</label>
+          <label for="attVolunteerSelect" class="block text-xs font-bold text-gray-700 mb-1">Select Volunteer</label>
           <select id="attVolunteerSelect" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm"></select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Event Name</label>
-          <input type="text" id="attEventName" placeholder="e.g., Green Bengaluru Initiative" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="attEventSelect" class="block text-xs font-bold text-gray-700 mb-1">Event</label>
+          <select id="attEventSelect" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm"></select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Status</label>
+          <label for="attStatus" class="block text-xs font-bold text-gray-700 mb-1">Status</label>
           <select id="attStatus" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm">
             <option value="Present">Present</option>
             <option value="Absent">Absent</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Activity Remark</label>
-          <input type="text" id="attUpdateNote" placeholder="e.g., Coordinated sapling distribution" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="attUpdateNote" class="block text-xs font-bold text-gray-700 mb-1">Activity Remark</label>
+          <input type="text" id="attUpdateNote" maxlength="500" placeholder="e.g., Coordinated sapling distribution" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
         </div>
         <button type="submit" class="w-full py-3 rounded-full bg-[#164234] text-white text-sm font-bold hover:bg-[#0F2E24] transition-all">
           Save Attendance Record
@@ -271,28 +274,48 @@
   </div>
 
   <!-- MODAL: Add Upcoming Event -->
-  <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-gray-100">
       <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-        <h3 class="text-lg font-extrabold text-[#11221B]">Add Upcoming Event</h3>
-        <button onclick="closeAdminModal('event-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">&times;</button>
+        <h3 id="event-modal-title" class="text-lg font-extrabold text-[#11221B]">Add Upcoming Event</h3>
+        <button type="button" aria-label="Close event dialog" onclick="closeAdminModal('event-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">&times;</button>
       </div>
       <form id="eventForm" class="mt-4 space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Event Title</label>
-          <input type="text" id="eventTitle" placeholder="e.g., Cubbon Park Cleanup" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="eventTitle" class="block text-xs font-bold text-gray-700 mb-1">Event Title</label>
+          <input type="text" id="eventTitle" maxlength="140" placeholder="e.g., Cubbon Park Cleanup" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Host NGO</label>
-          <input type="text" id="eventNgo" placeholder="e.g., Hasiru Dala Green Trust" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="eventNgo" class="block text-xs font-bold text-gray-700 mb-1">Host NGO</label>
+          <input type="text" id="eventNgo" readonly required class="w-full px-4 py-2.5 rounded-xl bg-gray-100 border border-gray-200 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Event Date</label>
-          <input type="date" id="eventDate" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="eventCategory" class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+          <select id="eventCategory" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm">
+            <option>Tree Plantation</option><option>Social Welfare</option><option>Education</option>
+          </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Assigned Volunteers</label>
-          <input type="text" id="eventVolunteers" placeholder="Ananya Rao, Rohan Sharma" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="eventDate" class="block text-xs font-bold text-gray-700 mb-1">Event Date &amp; Time</label>
+          <input type="datetime-local" id="eventDate" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+        </div>
+        <div>
+          <label for="eventLocation" class="block text-xs font-bold text-gray-700 mb-1">Location</label>
+          <input type="text" id="eventLocation" maxlength="120" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="eventHours" class="block text-xs font-bold text-gray-700 mb-1">Hours</label>
+            <input type="number" id="eventHours" min="1" max="24" value="4" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          </div>
+          <div>
+            <label for="eventSpots" class="block text-xs font-bold text-gray-700 mb-1">Volunteer spots</label>
+            <input type="number" id="eventSpots" min="1" max="500" value="20" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label for="eventDescription" class="block text-xs font-bold text-gray-700 mb-1">Description</label>
+          <textarea id="eventDescription" maxlength="2000" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm"></textarea>
         </div>
         <button type="submit" class="w-full py-3 rounded-full bg-[#164234] text-white text-sm font-bold hover:bg-[#0F2E24] transition-all">
           Publish Event
@@ -302,6 +325,8 @@
   </div>
 
   <script>
+    let adminLastFocusedElement = null;
+
     function switchAdminTab(tabName) {
       document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('panel-' + tabName).classList.remove('hidden');
@@ -314,16 +339,42 @@
 
     function openAdminModal(id) {
       const el = document.getElementById(id);
+      adminLastFocusedElement = document.activeElement;
       el.classList.remove('hidden');
       el.classList.add('flex');
+      el.setAttribute('aria-hidden', 'false');
+      const focusable = el.querySelector('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])');
+      if (focusable) focusable.focus();
     }
 
     function closeAdminModal(id) {
       const el = document.getElementById(id);
       el.classList.add('hidden');
       el.classList.remove('flex');
+      el.setAttribute('aria-hidden', 'true');
+      if (adminLastFocusedElement) adminLastFocusedElement.focus();
     }
+
+    document.addEventListener('keydown', (event) => {
+      const modal = document.querySelector('[role="dialog"]:not(.hidden)');
+      if (event.key === 'Escape' && modal) closeAdminModal(modal.id);
+      if (event.key === 'Tab' && modal) {
+        const focusable = Array.from(modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'))
+          .filter((element) => element.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
   </script>
+  <script src="js/api.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/admin.js"></script>
 </body>
