@@ -4,235 +4,247 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="adminDashboardTitle">Admin Control Panel — Hands Of Hope</title>
-  <link rel="stylesheet" href="css/app.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    body {
-      background-color: #FAF9F6;
-      color: #11221B;
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-  </style>
+  <link rel="stylesheet" href="css/app.css">
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-[#153B2E] selection:text-white">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80">
-    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="flex items-center gap-3 group">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-10 h-10">
-            <path d="M32 37.5C32 37.5 18.5 28.8 18.5 19.2C18.5 14.9 21.9 11.5 26.1 11.5C28.6 11.5 30.8 12.7 32 14.6C33.2 12.7 35.4 11.5 37.9 11.5C42.1 11.5 45.5 14.9 45.5 19.2C45.5 28.8 32 37.5 32 37.5Z" fill="#164234"/>
-            <path d="M12.5 23.5C11.2 23.8 10.3 25.1 10.6 26.4L13.1 38.2C13.7 41.1 15.4 43.7 17.9 45.4L25.8 50.8C27.2 51.7 29 51.2 29.7 49.7C30.3 48.4 29.8 46.9 28.6 46.1L21.9 41.6C20.5 40.7 19.6 39.2 19.3 37.6L17.9 30.8L23.2 35.5C24.3 36.5 26 36.4 26.9 35.2C27.8 34.1 27.6 32.4 26.5 31.5L16.3 23.9C15.2 23.1 13.8 23.2 12.5 23.5Z" fill="#164234"/>
-            <path d="M51.5 23.5C52.8 23.8 53.7 25.1 53.4 26.4L50.9 38.2C50.3 41.1 48.6 43.7 46.1 45.4L38.2 50.8C36.8 51.7 35 51.2 34.3 49.7C33.7 48.4 34.2 46.9 35.4 46.1L42.1 41.6C43.5 40.7 44.4 39.2 44.7 37.6L46.1 30.8L40.8 35.5C39.7 36.5 38 36.4 37.1 35.2C36.2 34.1 36.4 32.4 37.5 31.5L47.7 23.9C48.8 23.1 50.2 23.2 51.5 23.5Z" fill="#164234"/>
+  <header class="hh-header">
+    <div class="hh-container h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 flex items-center justify-center border border-[#DFDCD3] rounded-md bg-[#F6F4EF] shrink-0">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" aria-hidden="true">
+            <path d="M32 37.5C32 37.5 18.5 28.8 18.5 19.2C18.5 14.9 21.9 11.5 26.1 11.5C28.6 11.5 30.8 12.7 32 14.6C33.2 12.7 35.4 11.5 37.9 11.5C42.1 11.5 45.5 14.9 45.5 19.2C45.5 28.8 32 37.5 32 37.5Z" fill="#153B2E"/>
+            <path d="M12.5 23.5C11.2 23.8 10.3 25.1 10.6 26.4L13.1 38.2C13.7 41.1 15.4 43.7 17.9 45.4L25.8 50.8C27.2 51.7 29 51.2 29.7 49.7C30.3 48.4 29.8 46.9 28.6 46.1L21.9 41.6C20.5 40.7 19.6 39.2 19.3 37.6L17.9 30.8L23.2 35.5C24.3 36.5 26 36.4 26.9 35.2C27.8 34.1 27.6 32.4 26.5 31.5L16.3 23.9C15.2 23.1 13.8 23.2 12.5 23.5Z" fill="#153B2E"/>
+            <path d="M51.5 23.5C52.8 23.8 53.7 25.1 53.4 26.4L50.9 38.2C50.3 41.1 48.6 43.7 46.1 45.4L38.2 50.8C36.8 51.7 35 51.2 34.3 49.7C33.7 48.4 34.2 46.9 35.4 46.1L42.1 41.6C43.5 40.7 44.4 39.2 44.7 37.6L46.1 30.8L40.8 35.5C39.7 36.5 38 36.4 37.1 35.2C36.2 34.1 36.4 32.4 37.5 31.5L47.7 23.9C48.8 23.1 50.2 23.2 51.5 23.5Z" fill="#153B2E"/>
           </svg>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-lg font-extrabold text-[#11221B] leading-none" id="active-ngo-title">Hands Of Hope</span>
-              <span id="ngo-verification-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">Pending Review</span>
-            </div>
-            <span class="text-[11px] font-semibold text-[#164234]" id="active-ngo-subtitle">Registered NGO Admin Portal</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-[17px] font-bold text-[#121815] leading-none truncate" id="active-ngo-title">Hands Of Hope</span>
+            <span id="ngo-verification-pill" class="hh-badge hh-badge-pending shrink-0">Pending Review</span>
           </div>
-        </a>
-      </div>
+          <span class="text-[11px] font-medium text-[#707A74] mt-1 block" id="active-ngo-subtitle">Registered NGO Admin Portal</span>
+        </div>
+      </a>
 
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="hidden sm:inline-flex px-4 py-2 rounded-full text-xs font-bold text-gray-600 hover:bg-gray-100 transition-colors">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="index.html" class="hidden sm:inline-flex hh-btn hh-btn-ghost hh-btn-sm">
           &larr; Home
         </a>
-        <select id="langSelect" aria-label="Language Selector" class="px-3.5 py-2 rounded-full border border-gray-200 bg-[#FAF9F6] text-xs font-semibold text-[#11221B] focus:outline-none focus:border-[#164234]">
+        <select id="langSelect" aria-label="Language Selector" class="hh-select w-auto min-h-[2.125rem] py-1 px-2.5 text-xs font-medium">
           <option value="en">English</option>
           <option value="hi">हिन्दी</option>
           <option value="kn">ಕನ್ನಡ</option>
         </select>
-        <button id="logoutBtn" data-i18n="logoutBtn" class="px-5 py-2 rounded-full border border-[#164234]/40 text-xs font-bold text-[#11221B] hover:bg-[#164234] hover:text-white transition-all">
+        <button id="logoutBtn" type="button" data-i18n="logoutBtn" class="hh-btn hh-btn-secondary hh-btn-sm">
           Logout
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
-    <div id="verification-notice" role="status" aria-live="polite" class="hidden rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900"></div>
+  <main class="hh-container py-8 space-y-6">
+    <div id="verification-notice" role="status" aria-live="polite" class="hidden rounded-md border border-[#E0CFAF] bg-[#F8F2E8] px-4 py-3 text-sm text-[#7A511D]"></div>
     <div id="admin-status" role="status" aria-live="polite" class="empty:hidden"></div>
 
-    <!-- 4-Card KPI Summary Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-[#DDF2E4] rounded-2xl p-5">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#164234]/80">Registered Volunteers</div>
-        <div id="stat-volunteers" class="text-3xl font-extrabold text-[#11221B] mt-1">0</div>
+    <!-- Page Header & Quick Actions -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#9C6B2F]">Organisation Workspace</div>
+        <h1 class="font-display mt-1 text-[28px] sm:text-[32px] font-semibold text-[#121815] leading-tight">
+          Operations &amp; Volunteer Roster
+        </h1>
       </div>
-      <div class="bg-[#E1ECFA] rounded-2xl p-5">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#1B3B6F]/80">Upcoming Drives</div>
-        <div id="stat-events" class="text-3xl font-extrabold text-[#11221B] mt-1">0</div>
-      </div>
-      <div class="bg-[#FBEAD1] rounded-2xl p-5">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#784415]/80">Attendance Logs</div>
-        <div id="stat-attendance" class="text-3xl font-extrabold text-[#11221B] mt-1">0</div>
-      </div>
-      <div class="bg-[#EBE4FA] rounded-2xl p-5">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#362666]/80">Total Donations</div>
-        <div id="stat-donations" class="text-3xl font-extrabold text-[#11221B] mt-1">₹0</div>
-      </div>
-    </section>
-
-    <!-- Workspace Tab Navigation -->
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 pb-3">
-      <div class="flex flex-wrap gap-2">
-        <button onclick="switchAdminTab('volunteers')" id="tab-btn-volunteers" class="admin-tab px-5 py-2.5 rounded-full text-xs font-bold bg-[#164234] text-white transition-all">
-          Volunteers Directory
-        </button>
-        <button onclick="switchAdminTab('events')" id="tab-btn-events" class="admin-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-gray-600 border border-gray-200 hover:border-[#164234] transition-all">
-          Events &amp; QR Check-In
-        </button>
-        <button onclick="switchAdminTab('attendance')" id="tab-btn-attendance" class="admin-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-gray-600 border border-gray-200 hover:border-[#164234] transition-all">
-          Attendance Logs
-        </button>
-        <button onclick="switchAdminTab('donations')" id="tab-btn-donations" class="admin-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-gray-600 border border-gray-200 hover:border-[#164234] transition-all">
-          Donations Ledger
-        </button>
-      </div>
-
-      <div class="flex items-center gap-2.5">
-        <button onclick="openAdminModal('attendance-modal')" class="px-4 py-2.5 rounded-full bg-white border border-[#164234]/40 text-[#164234] text-xs font-bold hover:bg-[#E9F5EE] transition-colors">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openAdminModal('attendance-modal')" class="hh-btn hh-btn-secondary hh-btn-sm">
           + Record Attendance
         </button>
-        <button onclick="openAdminModal('event-modal')" class="px-4 py-2.5 rounded-full bg-[#164234] text-white text-xs font-bold hover:bg-[#0F2E24] transition-colors shadow-xs">
+        <button type="button" onclick="openAdminModal('event-modal')" class="hh-btn hh-btn-primary hh-btn-sm">
           + Add Upcoming Event
         </button>
       </div>
     </div>
 
+    <!-- 4-Column Unified KPI Strip -->
+    <section class="bg-white border border-[#DFDCD3] rounded-md">
+      <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#DFDCD3]">
+        <div class="p-5 sm:p-6">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Registered Volunteers</div>
+          <div id="stat-volunteers" class="mt-2 text-3xl font-bold text-[#121815] tabular-nums">0</div>
+          <div class="mt-1 text-xs text-[#48534D]">Applicants across drives</div>
+        </div>
+        <div class="p-5 sm:p-6 border-l border-[#DFDCD3] lg:border-l-0">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Upcoming Drives</div>
+          <div id="stat-events" class="mt-2 text-3xl font-bold text-[#121815] tabular-nums">0</div>
+          <div class="mt-1 text-xs text-[#48534D]">Scheduled opportunities</div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Attendance Logs</div>
+          <div id="stat-attendance" class="mt-2 text-3xl font-bold text-[#153B2E] tabular-nums">0</div>
+          <div class="mt-1 text-xs text-[#48534D]">Verified check-in entries</div>
+        </div>
+        <div class="p-5 sm:p-6 border-l border-[#DFDCD3] lg:border-l-0">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Total Donations</div>
+          <div id="stat-donations" class="mt-2 text-3xl font-bold text-[#121815] tabular-nums">₹0</div>
+          <div class="mt-1 text-xs text-[#48534D]">Recorded contributions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace Tab Navigation (Underline Architecture) -->
+    <div class="border-b border-[#DFDCD3] overflow-x-auto">
+      <nav class="flex items-center gap-6 min-w-max" aria-label="Workspace panels">
+        <button type="button" onclick="switchAdminTab('volunteers')" id="tab-btn-volunteers" class="admin-tab py-3 text-sm font-semibold border-b-2 border-[#153B2E] text-[#153B2E] transition-colors">
+          Volunteers Directory
+        </button>
+        <button type="button" onclick="switchAdminTab('events')" id="tab-btn-events" class="admin-tab py-3 text-sm font-medium border-b-2 border-transparent text-[#48534D] hover:text-[#121815] transition-colors">
+          Events &amp; QR Check-In
+        </button>
+        <button type="button" onclick="switchAdminTab('attendance')" id="tab-btn-attendance" class="admin-tab py-3 text-sm font-medium border-b-2 border-transparent text-[#48534D] hover:text-[#121815] transition-colors">
+          Attendance Logs
+        </button>
+        <button type="button" onclick="switchAdminTab('donations')" id="tab-btn-donations" class="admin-tab py-3 text-sm font-medium border-b-2 border-transparent text-[#48534D] hover:text-[#121815] transition-colors">
+          Donations Ledger
+        </button>
+      </nav>
+    </div>
+
     <!-- PANEL 1: Registered Volunteers -->
-    <section id="panel-volunteers" class="admin-panel bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-7 shadow-xs">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+    <section id="panel-volunteers" class="admin-panel hh-card p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-[#DFDCD3]">
         <div>
-          <h2 class="text-xl font-extrabold text-[#11221B]" data-i18n="volunteerDirectoryHeading">Registered Volunteers</h2>
-          <p class="text-xs text-gray-500 mt-0.5">Search active volunteers by name, city, or verified skill</p>
+          <h2 class="text-base font-bold text-[#121815]" data-i18n="volunteerDirectoryHeading">Registered Volunteers</h2>
+          <p class="text-xs text-[#707A74] mt-1">Search active volunteers by name, city, or verified skill.</p>
         </div>
         <input
           type="text"
           id="volunteerSearch"
+          aria-label="Search volunteers"
           data-i18n-placeholder="searchVolunteersPlaceholder"
           placeholder="Search volunteers by name, city, or skill..."
-          class="w-full sm:w-80 px-4 py-2.5 rounded-full bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]"
+          class="hh-input w-full sm:w-80"
         />
       </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-gray-200/80">
-        <table class="w-full text-left border-collapse">
-          <thead class="bg-[#FAF9F6] border-b border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-500">
+      <div class="hh-table-wrap">
+        <table class="hh-table">
+          <thead>
             <tr>
-              <th class="px-5 py-3.5">Name</th>
-              <th class="px-5 py-3.5">Email &amp; Phone</th>
-              <th class="px-5 py-3.5">City</th>
-              <th class="px-5 py-3.5">Skills</th>
-              <th class="px-5 py-3.5">Events Participated</th>
-              <th class="px-5 py-3.5">Recent Update</th>
+              <th>Name</th>
+              <th>Email &amp; Phone</th>
+              <th>City</th>
+              <th>Skills</th>
+              <th>Events Participated</th>
+              <th>Recent Update</th>
             </tr>
           </thead>
-          <tbody id="volunteerTableBody" class="divide-y divide-gray-100"></tbody>
+          <tbody id="volunteerTableBody"></tbody>
         </table>
       </div>
     </section>
 
     <!-- PANEL 2: Upcoming Events & QR Check-In -->
     <section id="panel-events" class="admin-panel hidden space-y-6">
-      <div class="bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-7 shadow-xs">
-        <div class="flex items-center justify-between mb-5">
-          <div>
-            <h2 class="text-xl font-extrabold text-[#11221B]" data-i18n="eventsHeading">Upcoming Events &amp; Assigned Volunteers</h2>
-            <p class="text-xs text-gray-500 mt-0.5">Manage scheduled drives and volunteer assignments</p>
-          </div>
+      <div class="hh-card p-6">
+        <div class="pb-4 mb-5 border-b border-[#DFDCD3]">
+          <h2 class="text-base font-bold text-[#121815]" data-i18n="eventsHeading">Upcoming Events &amp; Assigned Volunteers</h2>
+          <p class="text-xs text-[#707A74] mt-1">Manage scheduled drives and volunteer assignments.</p>
         </div>
 
-        <div class="overflow-x-auto rounded-2xl border border-gray-200/80">
-          <table class="w-full text-left border-collapse">
-            <thead class="bg-[#FAF9F6] border-b border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-500">
+        <div class="hh-table-wrap">
+          <table class="hh-table">
+            <thead>
               <tr>
-                <th class="px-5 py-3.5">Event</th>
-                <th class="px-5 py-3.5">NGO</th>
-                <th class="px-5 py-3.5">Date</th>
-                <th class="px-5 py-3.5">Assigned Volunteers</th>
+                <th>Event</th>
+                <th>NGO</th>
+                <th>Date</th>
+                <th>Assigned Volunteers</th>
               </tr>
             </thead>
-            <tbody id="eventsTableBody" class="divide-y divide-gray-100"></tbody>
+            <tbody id="eventsTableBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- QR Check-In Generator Card -->
-      <div class="bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-7 shadow-xs">
-        <h3 class="text-lg font-extrabold text-[#11221B]">Generate Event QR Check-In Pass</h3>
-        <p class="text-xs text-gray-500 mt-0.5 mb-4">Create an instant check-in code for on-site volunteer attendance verification</p>
-        <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-          <select id="qrEventSelect" class="flex-1 px-4 py-2.5 rounded-full bg-[#FAF9F6] border border-gray-200 text-sm focus:outline-none focus:border-[#164234]"></select>
-          <button type="button" id="generateQrBtn" class="px-6 py-2.5 rounded-full bg-[#164234] text-white text-xs font-bold hover:bg-[#0F2E24] transition-colors">
+      <!-- QR Check-In Generator -->
+      <div class="hh-card p-6">
+        <div class="pb-4 mb-4 border-b border-[#DFDCD3]">
+          <h3 class="text-base font-bold text-[#121815]">Generate Event QR Check-In Pass</h3>
+          <p class="text-xs text-[#707A74] mt-1">Create a time-limited check-in code (valid 6 hours) for on-site attendance verification.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 max-w-xl">
+          <select id="qrEventSelect" aria-label="Select event for QR check-in" class="hh-select flex-1"></select>
+          <button type="button" id="generateQrBtn" class="hh-btn hh-btn-primary shrink-0">
             Generate Check-In QR
           </button>
         </div>
 
-        <div id="qrPreviewBox" class="hidden mt-5 p-5 rounded-2xl bg-[#E9F5EE] border border-[#164234]/25 items-center gap-5 max-w-xl">
-          <div id="qrCodeCanvas" class="bg-white p-2.5 rounded-xl shadow-xs shrink-0"></div>
+        <div id="qrPreviewBox" class="hidden mt-5 p-5 rounded-md bg-[#F6F4EF] border border-[#DFDCD3] items-center gap-5 max-w-xl">
+          <div id="qrCodeCanvas" class="bg-white p-2.5 rounded border border-[#C5C0B4] shrink-0"></div>
           <div>
-            <p class="text-base font-extrabold text-[#11221B]" id="qrEventLabel"></p>
-            <p class="text-xs text-gray-700 mt-1">Check-In Code: <code id="qrEventCode" class="bg-white px-2.5 py-1 rounded-lg font-bold text-[#164234] border border-[#164234]/20"></code></p>
-            <p class="text-xs text-gray-600 mt-2">Volunteers can enter this code on their dashboard to mark attendance automatically.</p>
+            <p class="text-sm font-bold text-[#121815]" id="qrEventLabel"></p>
+            <p class="text-xs text-[#48534D] mt-1.5">
+              Check-In Code:
+              <code id="qrEventCode" class="font-mono-code bg-white px-2 py-0.5 rounded border border-[#C5C0B4] font-semibold text-[#153B2E]"></code>
+            </p>
+            <p class="text-xs text-[#707A74] mt-2">Volunteers can enter this code on their dashboard to record attendance automatically.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PANEL 3: Attendance System -->
-    <section id="panel-attendance" class="admin-panel hidden bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-7 shadow-xs">
-      <div class="flex items-center justify-between mb-5">
-        <div>
-          <h2 class="text-xl font-extrabold text-[#11221B]" data-i18n="attendanceHeading">Attendance &amp; Activity Updates</h2>
-          <p class="text-xs text-gray-500 mt-0.5">Verified QR check-ins and manual coordinator logs</p>
-        </div>
+    <section id="panel-attendance" class="admin-panel hidden hh-card p-6">
+      <div class="pb-4 mb-5 border-b border-[#DFDCD3]">
+        <h2 class="text-base font-bold text-[#121815]" data-i18n="attendanceHeading">Attendance &amp; Activity Updates</h2>
+        <p class="text-xs text-[#707A74] mt-1">Verified QR check-ins and manual coordinator logs.</p>
       </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-gray-200/80">
-        <table class="w-full text-left border-collapse">
-          <thead class="bg-[#FAF9F6] border-b border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-500">
+      <div class="hh-table-wrap">
+        <table class="hh-table">
+          <thead>
             <tr>
-              <th class="px-5 py-3.5">Volunteer</th>
-              <th class="px-5 py-3.5">Event</th>
-              <th class="px-5 py-3.5">Status</th>
-              <th class="px-5 py-3.5">Activity Update</th>
-              <th class="px-5 py-3.5">Date</th>
+              <th>Volunteer</th>
+              <th>Event</th>
+              <th>Status</th>
+              <th>Activity Update</th>
+              <th>Date</th>
             </tr>
           </thead>
-          <tbody id="attendanceTableBody" class="divide-y divide-gray-100"></tbody>
+          <tbody id="attendanceTableBody"></tbody>
         </table>
       </div>
     </section>
 
     <!-- PANEL 4: Donation Details Ledger -->
-    <section id="panel-donations" class="admin-panel hidden bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-7 shadow-xs">
-      <div class="mb-5">
-        <h2 class="text-xl font-extrabold text-[#11221B]" data-i18n="donationsLedgerHeading">Donation Records</h2>
-        <p class="text-xs text-gray-500 mt-0.5">Transparent ledger of community contributions across partner NGOs</p>
+    <section id="panel-donations" class="admin-panel hidden hh-card p-6">
+      <div class="pb-4 mb-5 border-b border-[#DFDCD3]">
+        <h2 class="text-base font-bold text-[#121815]" data-i18n="donationsLedgerHeading">Donation Records</h2>
+        <p class="text-xs text-[#707A74] mt-1">Ledger of community contributions across partner NGOs.</p>
       </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-gray-200/80">
-        <table class="w-full text-left border-collapse">
-          <thead class="bg-[#FAF9F6] border-b border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-500">
+      <div class="hh-table-wrap">
+        <table class="hh-table">
+          <thead>
             <tr>
-              <th class="px-5 py-3.5">Donor Name</th>
-              <th class="px-5 py-3.5">Email</th>
-              <th class="px-5 py-3.5">Phone</th>
-              <th class="px-5 py-3.5">Address</th>
-              <th class="px-5 py-3.5">NGO</th>
-              <th class="px-5 py-3.5">Amount (₹)</th>
-              <th class="px-5 py-3.5">Date</th>
+              <th>Donor Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>NGO</th>
+              <th>Amount (₹)</th>
+              <th>Date</th>
             </tr>
           </thead>
-          <tbody id="donationsTableBody" class="divide-y divide-gray-100"></tbody>
+          <tbody id="donationsTableBody"></tbody>
         </table>
       </div>
     </section>
@@ -240,33 +252,33 @@
   </main>
 
   <!-- MODAL: Record Attendance -->
-  <div id="attendance-modal" role="dialog" aria-modal="true" aria-labelledby="attendance-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-gray-100">
-      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-        <h3 id="attendance-modal-title" class="text-lg font-extrabold text-[#11221B]">Record Attendance &amp; Update</h3>
-        <button type="button" aria-label="Close attendance dialog" onclick="closeAdminModal('attendance-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">&times;</button>
+  <div id="attendance-modal" role="dialog" aria-modal="true" aria-labelledby="attendance-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center hh-modal-backdrop p-4">
+    <div class="hh-modal-panel max-w-md w-full p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-[#DFDCD3]">
+        <h3 id="attendance-modal-title" class="text-base font-bold text-[#121815]">Record Attendance &amp; Update</h3>
+        <button type="button" aria-label="Close attendance dialog" onclick="closeAdminModal('attendance-modal')" class="w-8 h-8 rounded border border-transparent hover:border-[#DFDCD3] text-[#48534D] hover:bg-[#F6F4EF] flex items-center justify-center">&times;</button>
       </div>
       <form id="attendanceForm" class="mt-4 space-y-3.5">
         <div>
-          <label for="attVolunteerSelect" class="block text-xs font-bold text-gray-700 mb-1">Select Volunteer</label>
-          <select id="attVolunteerSelect" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm"></select>
+          <label for="attVolunteerSelect" class="hh-label">Select Volunteer</label>
+          <select id="attVolunteerSelect" required class="hh-select"></select>
         </div>
         <div>
-          <label for="attEventSelect" class="block text-xs font-bold text-gray-700 mb-1">Event</label>
-          <select id="attEventSelect" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm"></select>
+          <label for="attEventSelect" class="hh-label">Event</label>
+          <select id="attEventSelect" required class="hh-select"></select>
         </div>
         <div>
-          <label for="attStatus" class="block text-xs font-bold text-gray-700 mb-1">Status</label>
-          <select id="attStatus" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm">
+          <label for="attStatus" class="hh-label">Status</label>
+          <select id="attStatus" class="hh-select">
             <option value="Present">Present</option>
             <option value="Absent">Absent</option>
           </select>
         </div>
         <div>
-          <label for="attUpdateNote" class="block text-xs font-bold text-gray-700 mb-1">Activity Remark</label>
-          <input type="text" id="attUpdateNote" maxlength="500" placeholder="e.g., Coordinated sapling distribution" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="attUpdateNote" class="hh-label">Activity Remark</label>
+          <input type="text" id="attUpdateNote" maxlength="500" placeholder="e.g., Coordinated sapling distribution" class="hh-input" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-full bg-[#164234] text-white text-sm font-bold hover:bg-[#0F2E24] transition-all">
+        <button type="submit" class="hh-btn hh-btn-primary w-full">
           Save Attendance Record
         </button>
       </form>
@@ -274,50 +286,50 @@
   </div>
 
   <!-- MODAL: Add Upcoming Event -->
-  <div id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-gray-100">
-      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-        <h3 id="event-modal-title" class="text-lg font-extrabold text-[#11221B]">Add Upcoming Event</h3>
-        <button type="button" aria-label="Close event dialog" onclick="closeAdminModal('event-modal')" class="w-8 h-8 rounded-full text-gray-500 hover:bg-gray-100 flex items-center justify-center">&times;</button>
+  <div id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center hh-modal-backdrop p-4">
+    <div class="hh-modal-panel max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-[#DFDCD3]">
+        <h3 id="event-modal-title" class="text-base font-bold text-[#121815]">Add Upcoming Event</h3>
+        <button type="button" aria-label="Close event dialog" onclick="closeAdminModal('event-modal')" class="w-8 h-8 rounded border border-transparent hover:border-[#DFDCD3] text-[#48534D] hover:bg-[#F6F4EF] flex items-center justify-center">&times;</button>
       </div>
       <form id="eventForm" class="mt-4 space-y-3.5">
         <div>
-          <label for="eventTitle" class="block text-xs font-bold text-gray-700 mb-1">Event Title</label>
-          <input type="text" id="eventTitle" maxlength="140" placeholder="e.g., Cubbon Park Cleanup" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="eventTitle" class="hh-label">Event Title</label>
+          <input type="text" id="eventTitle" maxlength="140" placeholder="e.g., Cubbon Park Cleanup" required class="hh-input" />
         </div>
         <div>
-          <label for="eventNgo" class="block text-xs font-bold text-gray-700 mb-1">Host NGO</label>
-          <input type="text" id="eventNgo" readonly required class="w-full px-4 py-2.5 rounded-xl bg-gray-100 border border-gray-200 text-sm" />
+          <label for="eventNgo" class="hh-label">Host NGO</label>
+          <input type="text" id="eventNgo" readonly required class="hh-input bg-[#F6F4EF] text-[#707A74]" />
         </div>
         <div>
-          <label for="eventCategory" class="block text-xs font-bold text-gray-700 mb-1">Category</label>
-          <select id="eventCategory" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm">
+          <label for="eventCategory" class="hh-label">Category</label>
+          <select id="eventCategory" required class="hh-select">
             <option>Tree Plantation</option><option>Social Welfare</option><option>Education</option>
           </select>
         </div>
         <div>
-          <label for="eventDate" class="block text-xs font-bold text-gray-700 mb-1">Event Date &amp; Time</label>
-          <input type="datetime-local" id="eventDate" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="eventDate" class="hh-label">Event Date &amp; Time</label>
+          <input type="datetime-local" id="eventDate" required class="hh-input" />
         </div>
         <div>
-          <label for="eventLocation" class="block text-xs font-bold text-gray-700 mb-1">Location</label>
-          <input type="text" id="eventLocation" maxlength="120" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+          <label for="eventLocation" class="hh-label">Location</label>
+          <input type="text" id="eventLocation" maxlength="120" required class="hh-input" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="eventHours" class="block text-xs font-bold text-gray-700 mb-1">Hours</label>
-            <input type="number" id="eventHours" min="1" max="24" value="4" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+            <label for="eventHours" class="hh-label">Hours</label>
+            <input type="number" id="eventHours" min="1" max="24" value="4" required class="hh-input tabular-nums" />
           </div>
           <div>
-            <label for="eventSpots" class="block text-xs font-bold text-gray-700 mb-1">Volunteer spots</label>
-            <input type="number" id="eventSpots" min="1" max="500" value="20" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm" />
+            <label for="eventSpots" class="hh-label">Volunteer Spots</label>
+            <input type="number" id="eventSpots" min="1" max="500" value="20" required class="hh-input tabular-nums" />
           </div>
         </div>
         <div>
-          <label for="eventDescription" class="block text-xs font-bold text-gray-700 mb-1">Description</label>
-          <textarea id="eventDescription" maxlength="2000" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-sm"></textarea>
+          <label for="eventDescription" class="hh-label">Description</label>
+          <textarea id="eventDescription" maxlength="2000" rows="3" required class="hh-textarea"></textarea>
         </div>
-        <button type="submit" class="w-full py-3 rounded-full bg-[#164234] text-white text-sm font-bold hover:bg-[#0F2E24] transition-all">
+        <button type="submit" class="hh-btn hh-btn-primary w-full">
           Publish Event
         </button>
       </form>
@@ -332,9 +344,9 @@
       document.getElementById('panel-' + tabName).classList.remove('hidden');
 
       document.querySelectorAll('.admin-tab').forEach(btn => {
-        btn.className = 'admin-tab px-5 py-2.5 rounded-full text-xs font-bold bg-white text-gray-600 border border-gray-200 hover:border-[#164234] transition-all';
+        btn.className = 'admin-tab py-3 text-sm font-medium border-b-2 border-transparent text-[#48534D] hover:text-[#121815] transition-colors';
       });
-      document.getElementById('tab-btn-' + tabName).className = 'admin-tab px-5 py-2.5 rounded-full text-xs font-bold bg-[#164234] text-white transition-all';
+      document.getElementById('tab-btn-' + tabName).className = 'admin-tab py-3 text-sm font-semibold border-b-2 border-[#153B2E] text-[#153B2E] transition-colors';
     }
 
     function openAdminModal(id) {

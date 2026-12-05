@@ -1,7 +1,13 @@
 function setSuperadminStatus(message, isError = true) {
   const status = document.getElementById("sa-status");
   status.textContent = message;
-  status.className = isError ? "text-sm text-red-700" : "text-sm text-[#164234]";
+  if (!message) {
+    status.className = "empty:hidden";
+    return;
+  }
+  status.className = isError
+    ? "rounded-md border border-[#EABDBD] bg-[#FCEEEE] px-4 py-3 text-sm font-medium text-[#8B1E1E]"
+    : "rounded-md border border-[#B6C9BE] bg-[#E6EFEA] px-4 py-3 text-sm font-medium text-[#153B2E]";
 }
 
 function renderApplications(applications) {
@@ -14,34 +20,33 @@ function renderApplications(applications) {
   const tbody = document.getElementById("applicationsTableBody");
   tbody.replaceChildren();
   if (!applications.length) {
-    tbody.innerHTML = '<tr><td colspan="6" class="px-5 py-8 text-center text-sm text-gray-500">No NGO applications submitted yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-sm text-[#707A74]">No NGO applications submitted yet.</td></tr>';
     return;
   }
 
   applications.forEach((application) => {
     const row = document.createElement("tr");
-    row.className = "hover:bg-[#FAF9F6] transition-colors";
     const statusClass = application.status === "Verified"
-      ? "bg-[#DDF2E4] text-[#164234]"
+      ? "hh-badge-verified"
       : application.status === "Rejected"
-        ? "bg-red-50 text-red-700"
-        : "bg-amber-100 text-amber-900";
+        ? "hh-badge-rejected"
+        : "hh-badge-pending";
     const submittedAt = new Date(application.submittedAt).toLocaleDateString();
     row.innerHTML = `
-      <td class="px-5 py-4 font-bold text-[#11221B]">${Api.escapeHtml(application.name)}</td>
-      <td class="px-5 py-4 text-xs font-mono font-semibold text-gray-700">${Api.escapeHtml(application.regId)}</td>
-      <td class="px-5 py-4 text-sm text-gray-600">${Api.escapeHtml(application.city)}<br><span class="text-xs text-gray-500">${Api.escapeHtml(application.email)}</span></td>
-      <td class="px-5 py-4">
-        <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF9F6] border border-gray-200 text-xs font-semibold text-[#164234] underline"
+      <td class="font-semibold text-[#121815]">${Api.escapeHtml(application.name)}</td>
+      <td class="font-mono-code text-xs font-medium text-[#48534D]">${Api.escapeHtml(application.regId)}</td>
+      <td class="text-[#48534D]">${Api.escapeHtml(application.city)}<br><span class="text-xs text-[#707A74]">${Api.escapeHtml(application.email)}</span></td>
+      <td>
+        <a class="hh-btn hh-btn-secondary hh-btn-sm text-xs text-[#153B2E]"
           href="/api/superadmin/applications/${encodeURIComponent(application.id)}/document">Download ${Api.escapeHtml(application.documentName)}</a>
-        <div class="mt-1 text-xs text-gray-500">Submitted ${Api.escapeHtml(submittedAt)}</div>
+        <div class="mt-1.5 text-[11px] text-[#707A74] tabular-nums">Submitted ${Api.escapeHtml(submittedAt)}</div>
       </td>
-      <td class="px-5 py-4"><span class="px-3 py-1 rounded-full ${statusClass} text-xs font-bold">${Api.escapeHtml(application.status)}</span></td>
-      <td class="px-5 py-4 text-right whitespace-nowrap">
+      <td><span class="hh-badge ${statusClass}">${Api.escapeHtml(application.status)}</span></td>
+      <td class="text-right whitespace-nowrap">
         ${application.status === "Pending"
-          ? `<button type="button" data-application-id="${Api.escapeHtml(application.id)}" data-next-status="Verified" class="px-3.5 py-1.5 rounded-full bg-[#164234] text-white text-xs font-bold">Approve</button>
-             <button type="button" data-application-id="${Api.escapeHtml(application.id)}" data-next-status="Rejected" class="ml-1 px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-bold hover:bg-red-50">Reject</button>`
-          : '<span class="text-xs text-gray-500">Decision recorded</span>'}
+          ? `<button type="button" data-application-id="${Api.escapeHtml(application.id)}" data-next-status="Verified" class="hh-btn hh-btn-primary hh-btn-sm">Approve</button>
+             <button type="button" data-application-id="${Api.escapeHtml(application.id)}" data-next-status="Rejected" class="ml-1.5 hh-btn hh-btn-danger-outline hh-btn-sm">Reject</button>`
+          : '<span class="text-xs text-[#707A74]">Decision recorded</span>'}
       </td>`;
     tbody.appendChild(row);
   });
