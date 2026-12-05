@@ -9,7 +9,7 @@ const { hashPassword, hashToken, verifyPassword } = require("./security");
 
 const SESSION_COOKIE = "hh_session";
 const SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
-const VALID_CATEGORIES = new Set(["Tree Plantation", "Social Welfare", "Education"]);
+const VALID_CATEGORIES = new Set(["Tree Plantation", "Social Welfare", "Education","Animal welfare"]);
 
 class HttpError extends Error {
   constructor(status, message, code = "request_failed") {

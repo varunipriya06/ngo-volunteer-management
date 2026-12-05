@@ -10,9 +10,9 @@ let selectedAuthRole = "volunteer";
 let lastFocusedElement = null;
 
 const categoryStyles = {
-  "Tree Plantation": ["bg-[#65A366]", "text-white"],
-  "Social Welfare": ["bg-[#88B4E7]", "text-[#102A4C]"],
-  Education: ["bg-[#B69DF8]", "text-[#23144D]"]
+  "Tree Plantation": ["bg-[#E6EFEA]", "text-[#153B2E]", "border-[#B6C9BE]"],
+  "Social Welfare": ["bg-[#EEF2F6]", "text-[#1F3A52]", "border-[#C7D4E2]"],
+  Education: ["bg-[#F8F2E8]", "text-[#7A511D]", "border-[#E0CFAF]"]
 };
 
 function renderOpportunities() {
@@ -36,17 +36,17 @@ function renderOpportunities() {
 
   if (!visible.length) {
     grid.innerHTML = `
-      <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-gray-100">
-        <p class="text-base font-bold text-[#11221B]">No matching opportunities found</p>
-        <p class="text-sm text-gray-500 mt-1">Try clearing your search filter or exploring all causes.</p>
-        <button type="button" data-action="reset" class="mt-4 px-5 py-2 rounded-full bg-[#164234] text-white text-xs font-bold">Reset Filters</button>
+      <div class="col-span-full hh-card p-10 text-center">
+        <p class="text-base font-bold text-[#121815]">No matching opportunities found</p>
+        <p class="text-sm text-[#707A74] mt-1">Try clearing your search filter or exploring all causes.</p>
+        <button type="button" data-action="reset" class="mt-4 hh-btn hh-btn-primary hh-btn-sm">Reset Filters</button>
       </div>`;
     updateDashboardCounts();
     return;
   }
 
   grid.innerHTML = visible.map((opportunity) => {
-    const [badgeBg, badgeText] = categoryStyles[opportunity.category] || categoryStyles.Education;
+    const [badgeBg, badgeText, badgeBorder] = categoryStyles[opportunity.category] || categoryStyles.Education;
     const isSaved = bookmarkedIds.has(opportunity.id);
     const isApplied = appliedIds.has(opportunity.id) || opportunity.hasApplied;
     const safeId = Api.escapeHtml(opportunity.id);
@@ -55,36 +55,50 @@ function renderOpportunities() {
     const safeCategory = Api.escapeHtml(opportunity.category);
     const safeLocation = Api.escapeHtml(opportunity.location);
     const safeDate = Api.escapeHtml(opportunity.date);
-    const listingStatus = opportunity.verified ? "Verified NGO" : "Demonstration listing";
+    const safeNgo = Api.escapeHtml(opportunity.ngo);
+    const listingStatus = opportunity.verified ? "Verified NGO" : "Sample listing";
+    const statusClass = opportunity.verified ? "text-[#153B2E]" : "text-[#707A74]";
 
     return `
-      <article class="bg-white rounded-2xl border border-gray-200/80 shadow-card hover:shadow-card-hover transition-all duration-300 overflow-hidden flex flex-row min-h-[242px] group">
-        <div class="w-[36%] shrink-0 relative overflow-hidden bg-gray-100">
-          <img src="${safeImage}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        </div>
-        <div class="w-[64%] p-4 flex flex-col justify-between">
-          <div>
+      <article class="hh-card overflow-hidden flex flex-col justify-between group">
+        <div>
+          <div class="aspect-[16/9] w-full overflow-hidden bg-[#ECE8DF] border-b border-[#DFDCD3] relative">
+            <img src="${safeImage}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover" />
+            <button type="button" data-action="bookmark" data-id="${safeId}" aria-label="${isSaved ? "Remove saved opportunity" : "Save opportunity"}"
+              aria-pressed="${isSaved}" class="absolute top-3 right-3 w-8 h-8 rounded bg-white border border-[#C5C0B4] text-[#48534D] hover:text-[#153B2E] hover:border-[#153B2E] flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 ${isSaved ? "fill-[#153B2E] text-[#153B2E]" : "fill-none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="p-5">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide ${badgeBg} ${badgeText}">${safeCategory}</span>
-              <button type="button" data-action="bookmark" data-id="${safeId}" aria-label="${isSaved ? "Remove saved opportunity" : "Save opportunity"}"
-                aria-pressed="${isSaved}" class="p-1.5 rounded-lg text-gray-600 hover:text-[#164234] hover:bg-gray-100 transition-colors">
-                <svg class="w-4 h-4 ${isSaved ? "fill-[#164234] text-[#164234]" : "fill-none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-                </svg>
-              </button>
+              <span class="hh-badge ${badgeBg} ${badgeText} ${badgeBorder}">${safeCategory}</span>
+              <span class="text-[11px] font-semibold ${statusClass}">${listingStatus}</span>
             </div>
-            <h3 class="mt-2.5 text-[16px] sm:text-[17px] font-extrabold text-[#11221B] leading-snug line-clamp-2">${safeTitle}</h3>
-            <div class="mt-2.5 space-y-1.5 text-[12.5px] text-gray-600">
-              <div><span class="sr-only">Location: </span>${safeLocation}</div>
-              <div><span class="sr-only">Date: </span>${safeDate}</div>
-              <div class="text-[11px] font-semibold text-gray-500">${listingStatus}</div>
-            </div>
+
+            <h3 class="mt-3 text-[17px] font-bold text-[#121815] leading-snug line-clamp-2">${safeTitle}</h3>
+            <p class="mt-1 text-xs font-medium text-[#707A74]">${safeNgo}</p>
+
+            <dl class="mt-4 pt-3 border-t border-[#DFDCD3] grid grid-cols-2 gap-2 text-xs text-[#48534D]">
+              <div>
+                <dt class="text-[10px] font-semibold uppercase tracking-wider text-[#707A74]">Location</dt>
+                <dd class="mt-0.5 font-medium text-[#121815] truncate">${safeLocation}</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] font-semibold uppercase tracking-wider text-[#707A74]">Date</dt>
+                <dd class="mt-0.5 font-medium text-[#121815] tabular-nums truncate">${safeDate}</dd>
+              </div>
+            </dl>
           </div>
-          <div class="mt-4 flex justify-end">
-            ${isApplied
-              ? '<span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#DDF2E4] text-[#164234] text-[12.5px] font-bold">✓ Applied</span>'
-              : `<button type="button" data-action="apply" data-id="${safeId}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#164234] text-white text-[12.5px] font-semibold hover:bg-[#0F2E24] transition-all">Apply Now</button>`}
-          </div>
+        </div>
+
+        <div class="px-5 py-3.5 bg-[#F6F4EF] border-t border-[#DFDCD3] flex items-center justify-between gap-3">
+          <span class="font-mono-code text-[11px] font-medium text-[#48534D] tabular-nums">${opportunity.hours}h &middot; ${opportunity.spots} spots</span>
+          ${isApplied
+            ? '<span class="hh-badge hh-badge-verified">✓ Applied</span>'
+            : `<button type="button" data-action="apply" data-id="${safeId}" class="hh-btn hh-btn-primary hh-btn-sm">Apply</button>`}
         </div>
       </article>`;
   }).join("");
@@ -96,8 +110,8 @@ function filterByCategory(category) {
   document.querySelectorAll(".cat-pill").forEach((button) => {
     const active = button.dataset.cat === category;
     button.className = active
-      ? "cat-pill active px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#164234] text-white transition-all"
-      : "cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 border border-gray-200 hover:border-[#164234] transition-all";
+      ? "cat-pill active px-3 py-1.5 rounded text-xs font-semibold bg-[#153B2E] text-white border border-[#153B2E] transition-colors"
+      : "cat-pill px-3 py-1.5 rounded text-xs font-medium bg-white text-[#48534D] border border-[#C5C0B4] hover:border-[#153B2E] transition-colors";
     button.setAttribute("aria-pressed", String(active));
   });
   renderOpportunities();
@@ -168,7 +182,7 @@ function openApplyModal(id) {
   const ngoLine = document.getElementById("modal-opp-ngo");
   ngoLine.textContent = opportunity.verified
     ? `Organised by ${opportunity.ngo} · Verified NGO`
-    : `Demonstration listing by ${opportunity.ngo} (not verified)`;
+    : `Sample listing by ${opportunity.ngo} (not verified)`;
   document.getElementById("modal-opp-hours").textContent = `+${opportunity.hours} Hrs`;
   document.getElementById("modal-opp-location").textContent = opportunity.location;
   document.getElementById("modal-opp-date").textContent = opportunity.date;
@@ -176,9 +190,9 @@ function openApplyModal(id) {
   document.getElementById("modal-opp-spots").textContent = `${opportunity.spots} volunteer spots remaining`;
   document.getElementById("apply-error").textContent = "";
   const badge = document.getElementById("modal-opp-badge");
-  const [badgeBg, badgeText] = categoryStyles[opportunity.category] || categoryStyles.Education;
+  const [badgeBg, badgeText, badgeBorder] = categoryStyles[opportunity.category] || categoryStyles.Education;
   badge.textContent = opportunity.category;
-  badge.className = `absolute bottom-4 left-5 px-3.5 py-1 rounded-full text-xs font-bold shadow-sm ${badgeBg} ${badgeText}`;
+  badge.className = `absolute bottom-3 left-4 hh-badge ${badgeBg} ${badgeText} ${badgeBorder}`;
   openModal("apply-modal");
 }
 
@@ -216,8 +230,13 @@ function switchNgoTab(tab) {
   const register = tab === "register";
   document.getElementById("ngo-register-form").classList.toggle("hidden", !register);
   document.getElementById("ngo-post-form").classList.toggle("hidden", register);
-  document.getElementById("tab-ngo-register").setAttribute("aria-pressed", String(register));
-  document.getElementById("tab-ngo-post").setAttribute("aria-pressed", String(!register));
+
+  const regBtn = document.getElementById("tab-ngo-register");
+  const postBtn = document.getElementById("tab-ngo-post");
+  regBtn.setAttribute("aria-pressed", String(register));
+  postBtn.setAttribute("aria-pressed", String(!register));
+  regBtn.className = register ? "hh-btn hh-btn-sm hh-btn-primary" : "hh-btn hh-btn-sm hh-btn-secondary";
+  postBtn.className = !register ? "hh-btn hh-btn-sm hh-btn-primary" : "hh-btn hh-btn-sm hh-btn-secondary";
 }
 
 async function handleNgoRegistration(event) {
@@ -295,9 +314,9 @@ function setAuthRole(role) {
     .forEach(([id, selected]) => {
       const button = document.getElementById(id);
       button.setAttribute("aria-pressed", String(selected));
-      button.classList.toggle("bg-[#164234]", selected);
+      button.classList.toggle("bg-[#153B2E]", selected);
       button.classList.toggle("text-white", selected);
-      button.classList.toggle("text-gray-600", !selected);
+      button.classList.toggle("text-[#48534D]", !selected);
     });
 }
 
@@ -365,25 +384,25 @@ function updateDashboardCounts() {
   totalHours = appliedItems.reduce((sum, opportunity) => sum + opportunity.hours, 0);
   appliedList.innerHTML = appliedItems.length
     ? appliedItems.map((opportunity) => `
-        <div class="p-3 rounded-xl bg-[#FAF9F6] border border-gray-100 flex justify-between gap-2">
-          <span class="font-bold text-[#11221B] text-xs">${Api.escapeHtml(opportunity.title)}</span>
-          <span class="text-[11px] text-gray-500">${Api.escapeHtml(opportunity.date)}</span>
+        <div class="p-3 rounded bg-[#F6F4EF] border border-[#DFDCD3] flex justify-between gap-2">
+          <span class="font-semibold text-[#121815] text-xs">${Api.escapeHtml(opportunity.title)}</span>
+          <span class="text-[11px] text-[#707A74] tabular-nums shrink-0">${Api.escapeHtml(opportunity.date)}</span>
         </div>`).join("")
-    : '<p class="text-xs italic">You have not applied to any drives yet.</p>';
+    : '<p class="text-xs text-[#707A74]">You have not applied to any drives yet.</p>';
   document.getElementById("dash-hours-count").textContent = `${totalHours} hrs`;
   const savedItems = Array.from(bookmarkedIds)
     .map((id) => opportunities.find((opportunity) => opportunity.id === id))
     .filter(Boolean);
   savedList.innerHTML = savedItems.length
     ? savedItems.map((opportunity) => `
-        <div class="p-3 rounded-xl bg-[#FAF9F6] border border-gray-100 flex items-center justify-between gap-2">
+        <div class="p-3 rounded bg-[#F6F4EF] border border-[#DFDCD3] flex items-center justify-between gap-2">
           <div>
-            <div class="font-bold text-[#11221B] text-xs">${Api.escapeHtml(opportunity.title)}</div>
-            <div class="text-[11px] text-gray-500">${Api.escapeHtml(opportunity.location)}</div>
+            <div class="font-semibold text-[#121815] text-xs">${Api.escapeHtml(opportunity.title)}</div>
+            <div class="text-[11px] text-[#707A74]">${Api.escapeHtml(opportunity.location)}</div>
           </div>
-          <button type="button" data-saved-id="${Api.escapeHtml(opportunity.id)}" class="saved-apply px-3 py-1 rounded-full bg-[#164234] text-white text-[11px] font-bold">Apply</button>
+          <button type="button" data-saved-id="${Api.escapeHtml(opportunity.id)}" class="saved-apply hh-btn hh-btn-primary hh-btn-sm">Apply</button>
         </div>`).join("")
-    : '<p class="text-xs italic">Save opportunities to find them here.</p>';
+    : '<p class="text-xs text-[#707A74]">Save opportunities to find them here.</p>';
 }
 
 async function openVerifiedNgosModal() {
@@ -399,15 +418,15 @@ async function openVerifiedNgosModal() {
     }
     result.ngos.forEach((ngo) => {
       const card = document.createElement("article");
-      card.className = "p-4 rounded-2xl bg-[#FAF9F6] border border-gray-100";
+      card.className = "p-4 rounded bg-[#F6F4EF] border border-[#DFDCD3]";
       const name = document.createElement("h4");
-      name.className = "font-bold text-[#11221B]";
+      name.className = "font-semibold text-[#121815]";
       name.textContent = ngo.name;
       const city = document.createElement("p");
-      city.className = "text-xs text-gray-500 mt-1";
+      city.className = "text-xs text-[#48534D] mt-1";
       city.textContent = ngo.city;
-      const verified = document.createElement("p");
-      verified.className = "text-xs font-bold text-[#164234] mt-2";
+      const verified = document.createElement("span");
+      verified.className = "hh-badge hh-badge-verified mt-2.5";
       verified.textContent = "✓ Verified partner";
       card.append(name, city, verified);
       list.appendChild(card);
