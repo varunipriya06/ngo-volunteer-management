@@ -7,256 +7,289 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="stylesheet" href="css/app.css">
 </head>
-<body class="antialiased selection:bg-[#153B2E] selection:text-white">
+<body class="antialiased selection:bg-[#0F6976] selection:text-white">
 
-  <!-- Top Navigation Bar -->
-  <header class="hh-header">
-    <div class="hh-container h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 flex items-center justify-center border border-[#DFDCD3] rounded-md bg-[#F6F4EF] shrink-0">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" aria-hidden="true">
-            <path d="M32 37.5C32 37.5 18.5 28.8 18.5 19.2C18.5 14.9 21.9 11.5 26.1 11.5C28.6 11.5 30.8 12.7 32 14.6C33.2 12.7 35.4 11.5 37.9 11.5C42.1 11.5 45.5 14.9 45.5 19.2C45.5 28.8 32 37.5 32 37.5Z" fill="#153B2E"/>
-            <path d="M12.5 23.5C11.2 23.8 10.3 25.1 10.6 26.4L13.1 38.2C13.7 41.1 15.4 43.7 17.9 45.4L25.8 50.8C27.2 51.7 29 51.2 29.7 49.7C30.3 48.4 29.8 46.9 28.6 46.1L21.9 41.6C20.5 40.7 19.6 39.2 19.3 37.6L17.9 30.8L23.2 35.5C24.3 36.5 26 36.4 26.9 35.2C27.8 34.1 27.6 32.4 26.5 31.5L16.3 23.9C15.2 23.1 13.8 23.2 12.5 23.5Z" fill="#153B2E"/>
-            <path d="M51.5 23.5C52.8 23.8 53.7 25.1 53.4 26.4L50.9 38.2C50.3 41.1 48.6 43.7 46.1 45.4L38.2 50.8C36.8 51.7 35 51.2 34.3 49.7C33.7 48.4 34.2 46.9 35.4 46.1L42.1 41.6C43.5 40.7 44.4 39.2 44.7 37.6L46.1 30.8L40.8 35.5C39.7 36.5 38 36.4 37.1 35.2C36.2 34.1 36.4 32.4 37.5 31.5L47.7 23.9C48.8 23.1 50.2 23.2 51.5 23.5Z" fill="#153B2E"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="text-[17px] font-bold text-[#121815] leading-none truncate" id="active-ngo-title">Hands Of Hope</span>
-            <span id="ngo-verification-pill" class="hh-badge hh-badge-pending shrink-0">Pending Review</span>
+  <div class="hh-shell">
+
+    <!-- Left Sidebar -->
+    <aside class="hh-sidebar hidden lg:flex sticky top-0 h-screen z-30">
+      <div class="p-4">
+        <a href="index.html" class="flex items-center gap-2.5 px-2 py-2 mb-5">
+          <div class="w-9 h-9 rounded-full bg-[#E6F2F4] border border-[#B3D5DA] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" aria-hidden="true">
+              <path d="M32 37.5C32 37.5 18.5 28.8 18.5 19.2C18.5 14.9 21.9 11.5 26.1 11.5C28.6 11.5 30.8 12.7 32 14.6C33.2 12.7 35.4 11.5 37.9 11.5C42.1 11.5 45.5 14.9 45.5 19.2C45.5 28.8 32 37.5 32 37.5Z" fill="#0F6976"/>
+              <path d="M12.5 23.5C11.2 23.8 10.3 25.1 10.6 26.4L13.1 38.2C13.7 41.1 15.4 43.7 17.9 45.4L25.8 50.8C27.2 51.7 29 51.2 29.7 49.7C30.3 48.4 29.8 46.9 28.6 46.1L21.9 41.6C20.5 40.7 19.6 39.2 19.3 37.6L17.9 30.8L23.2 35.5C24.3 36.5 26 36.4 26.9 35.2C27.8 34.1 27.6 32.4 26.5 31.5L16.3 23.9C15.2 23.1 13.8 23.2 12.5 23.5Z" fill="#0F6976"/>
+              <path d="M51.5 23.5C52.8 23.8 53.7 25.1 53.4 26.4L50.9 38.2C50.3 41.1 48.6 43.7 46.1 45.4L38.2 50.8C36.8 51.7 35 51.2 34.3 49.7C33.7 48.4 34.2 46.9 35.4 46.1L42.1 41.6C43.5 40.7 44.4 39.2 44.7 37.6L46.1 30.8L40.8 35.5C39.7 36.5 38 36.4 37.1 35.2C36.2 34.1 36.4 32.4 37.5 31.5L47.7 23.9C48.8 23.1 50.2 23.2 51.5 23.5Z" fill="#0F6976"/>
+            </svg>
           </div>
-          <span class="text-[11px] font-medium text-[#707A74] mt-1 block" id="active-ngo-subtitle">Registered NGO Admin Portal</span>
-        </div>
-      </a>
-
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a href="index.html" class="hidden sm:inline-flex hh-btn hh-btn-ghost hh-btn-sm">
-          &larr; Home
+          <span class="sidebar-label text-[18px] font-extrabold tracking-tight text-[#0F6976]">Hands Of Hope</span>
         </a>
-        <select id="langSelect" aria-label="Language Selector" class="hh-select w-auto min-h-[2.125rem] py-1 px-2.5 text-xs font-medium">
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-          <option value="kn">ಕನ್ನಡ</option>
-        </select>
-        <button id="logoutBtn" type="button" data-i18n="logoutBtn" class="hh-btn hh-btn-secondary hh-btn-sm">
-          Logout
-        </button>
-      </div>
-    </div>
-  </header>
 
-  <main class="hh-container py-8 space-y-6">
-    <div id="verification-notice" role="status" aria-live="polite" class="hidden rounded-md border border-[#E0CFAF] bg-[#F8F2E8] px-4 py-3 text-sm text-[#7A511D]"></div>
-    <div id="admin-status" role="status" aria-live="polite" class="empty:hidden"></div>
+        <nav class="space-y-1" aria-label="NGO Admin navigation">
+          <a href="index.html" class="hh-nav-item">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+            <span class="sidebar-label">Public Directory</span>
+          </a>
 
-    <!-- Page Header & Quick Actions -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-      <div>
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#9C6B2F]">Organisation Workspace</div>
-        <h1 class="font-display mt-1 text-[28px] sm:text-[32px] font-semibold text-[#121815] leading-tight">
-          Operations &amp; Volunteer Roster
-        </h1>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="openAdminModal('attendance-modal')" class="hh-btn hh-btn-secondary hh-btn-sm">
-          + Record Attendance
-        </button>
-        <button type="button" onclick="openAdminModal('event-modal')" class="hh-btn hh-btn-primary hh-btn-sm">
-          + Add Upcoming Event
-        </button>
-      </div>
-    </div>
-
-    <!-- 4-Column Unified KPI Strip -->
-    <section class="bg-white border border-[#DFDCD3] rounded-md">
-      <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#DFDCD3]">
-        <div class="p-5 sm:p-6">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Registered Volunteers</div>
-          <div id="stat-volunteers" class="mt-2 text-3xl font-bold text-[#121815] tabular-nums">0</div>
-          <div class="mt-1 text-xs text-[#48534D]">Applicants across drives</div>
-        </div>
-        <div class="p-5 sm:p-6 border-l border-[#DFDCD3] lg:border-l-0">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Upcoming Drives</div>
-          <div id="stat-events" class="mt-2 text-3xl font-bold text-[#121815] tabular-nums">0</div>
-          <div class="mt-1 text-xs text-[#48534D]">Scheduled opportunities</div>
-        </div>
-        <div class="p-5 sm:p-6">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Attendance Logs</div>
-          <div id="stat-attendance" class="mt-2 text-3xl font-bold text-[#153B2E] tabular-nums">0</div>
-          <div class="mt-1 text-xs text-[#48534D]">Verified check-in entries</div>
-        </div>
-        <div class="p-5 sm:p-6 border-l border-[#DFDCD3] lg:border-l-0">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Total Donations</div>
-          <div id="stat-donations" class="mt-2 text-3xl font-bold text-[#121815] tabular-nums">₹0</div>
-          <div class="mt-1 text-xs text-[#48534D]">Recorded contributions</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Workspace Tab Navigation (Underline Architecture) -->
-    <div class="border-b border-[#DFDCD3] overflow-x-auto">
-      <nav class="flex items-center gap-6 min-w-max" aria-label="Workspace panels">
-        <button type="button" onclick="switchAdminTab('volunteers')" id="tab-btn-volunteers" class="admin-tab py-3 text-sm font-semibold border-b-2 border-[#153B2E] text-[#153B2E] transition-colors">
-          Volunteers Directory
-        </button>
-        <button type="button" onclick="switchAdminTab('events')" id="tab-btn-events" class="admin-tab py-3 text-sm font-medium border-b-2 border-transparent text-[#48534D] hover:text-[#121815] transition-colors">
-          Events &amp; QR Check-In
-        </button>
-        <button type="button" onclick="switchAdminTab('attendance')" id="tab-btn-attendance" class="admin-tab py-3 text-sm font-medium border-b-2 border-transparent text-[#48534D] hover:text-[#121815] transition-colors">
-          Attendance Logs
-        </button>
-        <button type="button" onclick="switchAdminTab('donations')" id="tab-btn-donations" class="admin-tab py-3 text-sm font-medium border-b-2 border-transparent text-[#48534D] hover:text-[#121815] transition-colors">
-          Donations Ledger
-        </button>
-      </nav>
-    </div>
-
-    <!-- PANEL 1: Registered Volunteers -->
-    <section id="panel-volunteers" class="admin-panel hh-card p-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-[#DFDCD3]">
-        <div>
-          <h2 class="text-base font-bold text-[#121815]" data-i18n="volunteerDirectoryHeading">Registered Volunteers</h2>
-          <p class="text-xs text-[#707A74] mt-1">Search active volunteers by name, city, or verified skill.</p>
-        </div>
-        <input
-          type="text"
-          id="volunteerSearch"
-          aria-label="Search volunteers"
-          data-i18n-placeholder="searchVolunteersPlaceholder"
-          placeholder="Search volunteers by name, city, or skill..."
-          class="hh-input w-full sm:w-80"
-        />
-      </div>
-
-      <div class="hh-table-wrap">
-        <table class="hh-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email &amp; Phone</th>
-              <th>City</th>
-              <th>Skills</th>
-              <th>Events Participated</th>
-              <th>Recent Update</th>
-            </tr>
-          </thead>
-          <tbody id="volunteerTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- PANEL 2: Upcoming Events & QR Check-In -->
-    <section id="panel-events" class="admin-panel hidden space-y-6">
-      <div class="hh-card p-6">
-        <div class="pb-4 mb-5 border-b border-[#DFDCD3]">
-          <h2 class="text-base font-bold text-[#121815]" data-i18n="eventsHeading">Upcoming Events &amp; Assigned Volunteers</h2>
-          <p class="text-xs text-[#707A74] mt-1">Manage scheduled drives and volunteer assignments.</p>
-        </div>
-
-        <div class="hh-table-wrap">
-          <table class="hh-table">
-            <thead>
-              <tr>
-                <th>Event</th>
-                <th>NGO</th>
-                <th>Date</th>
-                <th>Assigned Volunteers</th>
-              </tr>
-            </thead>
-            <tbody id="eventsTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- QR Check-In Generator -->
-      <div class="hh-card p-6">
-        <div class="pb-4 mb-4 border-b border-[#DFDCD3]">
-          <h3 class="text-base font-bold text-[#121815]">Generate Event QR Check-In Pass</h3>
-          <p class="text-xs text-[#707A74] mt-1">Create a time-limited check-in code (valid 6 hours) for on-site attendance verification.</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2.5 max-w-xl">
-          <select id="qrEventSelect" aria-label="Select event for QR check-in" class="hh-select flex-1"></select>
-          <button type="button" id="generateQrBtn" class="hh-btn hh-btn-primary shrink-0">
-            Generate Check-In QR
+          <button type="button" onclick="switchAdminTab('volunteers')" id="tab-btn-volunteers" class="admin-tab hh-nav-item is-active">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="sidebar-label">Volunteers Directory</span>
           </button>
+
+          <button type="button" onclick="switchAdminTab('events')" id="tab-btn-events" class="admin-tab hh-nav-item">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span class="sidebar-label">Events &amp; QR Check-In</span>
+          </button>
+
+          <button type="button" onclick="switchAdminTab('attendance')" id="tab-btn-attendance" class="admin-tab hh-nav-item">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4"/>
+            </svg>
+            <span class="sidebar-label">Attendance Logs</span>
+          </button>
+
+          <button type="button" onclick="switchAdminTab('donations')" id="tab-btn-donations" class="admin-tab hh-nav-item">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="sidebar-label">Donations Ledger</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-[#E3E8E8]">
+        <button id="logoutBtn" type="button" class="hh-nav-item">
+          <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          <span class="sidebar-label" data-i18n="logoutBtn">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="hh-topbar">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-base sm:text-lg font-bold text-[#142022] truncate" id="active-ngo-title">Hands Of Hope</span>
+          <span id="ngo-verification-pill" class="hh-badge hh-badge-pending shrink-0">Pending Review</span>
+          <span class="hidden md:inline text-xs text-[#707D7F]" id="active-ngo-subtitle">&middot; Registered NGO Admin Portal</span>
         </div>
 
-        <div id="qrPreviewBox" class="hidden mt-5 p-5 rounded-md bg-[#F6F4EF] border border-[#DFDCD3] items-center gap-5 max-w-xl">
-          <div id="qrCodeCanvas" class="bg-white p-2.5 rounded border border-[#C5C0B4] shrink-0"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="index.html" class="lg:hidden hh-btn hh-btn-secondary hh-btn-sm">&larr; Home</a>
+          <select id="langSelect" aria-label="Language Selector" class="hh-select w-auto min-h-[2.125rem] py-1 px-3 text-xs font-medium rounded-full">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-5xl w-full mx-auto space-y-6">
+        <div id="verification-notice" role="status" aria-live="polite" class="hidden rounded-xl border border-[#F2D6A2] bg-[#FEF5E7] px-4 py-3 text-sm text-[#8A5300]"></div>
+        <div id="admin-status" role="status" aria-live="polite" class="empty:hidden"></div>
+
+        <!-- Workspace Actions Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p class="text-sm font-bold text-[#121815]" id="qrEventLabel"></p>
-            <p class="text-xs text-[#48534D] mt-1.5">
-              Check-In Code:
-              <code id="qrEventCode" class="font-mono-code bg-white px-2 py-0.5 rounded border border-[#C5C0B4] font-semibold text-[#153B2E]"></code>
-            </p>
-            <p class="text-xs text-[#707A74] mt-2">Volunteers can enter this code on their dashboard to record attendance automatically.</p>
+            <h1 class="text-[22px] font-bold text-[#142022]">Operations &amp; Volunteer Roster</h1>
+            <p class="text-xs text-[#707D7F] mt-0.5">Coordinate upcoming drives, QR attendance check-ins, and registered volunteers</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openAdminModal('attendance-modal')" class="hh-btn hh-btn-secondary hh-btn-sm">
+              + Record Attendance
+            </button>
+            <button type="button" onclick="openAdminModal('event-modal')" class="hh-btn hh-btn-primary hh-btn-sm">
+              + Add Upcoming Event
+            </button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- PANEL 3: Attendance System -->
-    <section id="panel-attendance" class="admin-panel hidden hh-card p-6">
-      <div class="pb-4 mb-5 border-b border-[#DFDCD3]">
-        <h2 class="text-base font-bold text-[#121815]" data-i18n="attendanceHeading">Attendance &amp; Activity Updates</h2>
-        <p class="text-xs text-[#707A74] mt-1">Verified QR check-ins and manual coordinator logs.</p>
-      </div>
+        <!-- Mobile Tab Switcher -->
+        <div class="flex lg:hidden flex-wrap gap-2">
+          <button type="button" onclick="switchAdminTab('volunteers')" data-mobile-tab="volunteers" class="mobile-admin-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#0F6976] border border-[#0F6976]">Volunteers</button>
+          <button type="button" onclick="switchAdminTab('events')" data-mobile-tab="events" class="mobile-admin-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EFF3F4] text-[#4B585A]">Events &amp; QR</button>
+          <button type="button" onclick="switchAdminTab('attendance')" data-mobile-tab="attendance" class="mobile-admin-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EFF3F4] text-[#4B585A]">Attendance</button>
+          <button type="button" onclick="switchAdminTab('donations')" data-mobile-tab="donations" class="mobile-admin-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EFF3F4] text-[#4B585A]">Donations</button>
+        </div>
 
-      <div class="hh-table-wrap">
-        <table class="hh-table">
-          <thead>
-            <tr>
-              <th>Volunteer</th>
-              <th>Event</th>
-              <th>Status</th>
-              <th>Activity Update</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="attendanceTableBody"></tbody>
-        </table>
-      </div>
-    </section>
+        <!-- 4-Column KPI Strip -->
+        <section class="hh-card">
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E3E8E8]">
+            <div class="p-4 sm:p-5">
+              <div class="text-xs font-semibold text-[#707D7F]">Registered Volunteers</div>
+              <div id="stat-volunteers" class="mt-1.5 text-2xl font-bold text-[#142022] tabular-nums">0</div>
+            </div>
+            <div class="p-4 sm:p-5 border-l border-[#E3E8E8] lg:border-l-0">
+              <div class="text-xs font-semibold text-[#707D7F]">Upcoming Drives</div>
+              <div id="stat-events" class="mt-1.5 text-2xl font-bold text-[#142022] tabular-nums">0</div>
+            </div>
+            <div class="p-4 sm:p-5">
+              <div class="text-xs font-semibold text-[#707D7F]">Attendance Logs</div>
+              <div id="stat-attendance" class="mt-1.5 text-2xl font-bold text-[#0F6976] tabular-nums">0</div>
+            </div>
+            <div class="p-4 sm:p-5 border-l border-[#E3E8E8] lg:border-l-0">
+              <div class="text-xs font-semibold text-[#707D7F]">Total Donations</div>
+              <div id="stat-donations" class="mt-1.5 text-2xl font-bold text-[#142022] tabular-nums">₹0</div>
+            </div>
+          </div>
+        </section>
 
-    <!-- PANEL 4: Donation Details Ledger -->
-    <section id="panel-donations" class="admin-panel hidden hh-card p-6">
-      <div class="pb-4 mb-5 border-b border-[#DFDCD3]">
-        <h2 class="text-base font-bold text-[#121815]" data-i18n="donationsLedgerHeading">Donation Records</h2>
-        <p class="text-xs text-[#707A74] mt-1">Ledger of community contributions across partner NGOs.</p>
-      </div>
+        <!-- PANEL 1: Registered Volunteers -->
+        <section id="panel-volunteers" class="admin-panel hh-card p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-[#E3E8E8]">
+            <div>
+              <h2 class="text-base font-bold text-[#142022]" data-i18n="volunteerDirectoryHeading">Registered Volunteers</h2>
+              <p class="text-xs text-[#707D7F] mt-1">Search active volunteers by name, city, or verified skill.</p>
+            </div>
+            <input
+              type="text"
+              id="volunteerSearch"
+              aria-label="Search volunteers"
+              data-i18n-placeholder="searchVolunteersPlaceholder"
+              placeholder="Search volunteers by name, city, or skill..."
+              class="hh-search-pill w-full sm:w-80"
+            />
+          </div>
 
-      <div class="hh-table-wrap">
-        <table class="hh-table">
-          <thead>
-            <tr>
-              <th>Donor Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Address</th>
-              <th>NGO</th>
-              <th>Amount (₹)</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="donationsTableBody"></tbody>
-        </table>
-      </div>
-    </section>
+          <div class="hh-table-wrap">
+            <table class="hh-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email &amp; Phone</th>
+                  <th>City</th>
+                  <th>Skills</th>
+                  <th>Events Participated</th>
+                  <th>Recent Update</th>
+                </tr>
+              </thead>
+              <tbody id="volunteerTableBody"></tbody>
+            </table>
+          </div>
+        </section>
 
-  </main>
+        <!-- PANEL 2: Upcoming Events & QR Check-In -->
+        <section id="panel-events" class="admin-panel hidden space-y-6">
+          <div class="hh-card p-6">
+            <div class="pb-4 mb-5 border-b border-[#E3E8E8]">
+              <h2 class="text-base font-bold text-[#142022]" data-i18n="eventsHeading">Upcoming Events &amp; Assigned Volunteers</h2>
+              <p class="text-xs text-[#707D7F] mt-1">Manage scheduled drives and volunteer assignments.</p>
+            </div>
+
+            <div class="hh-table-wrap">
+              <table class="hh-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>NGO</th>
+                    <th>Date</th>
+                    <th>Assigned Volunteers</th>
+                  </tr>
+                </thead>
+                <tbody id="eventsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- QR Check-In Generator -->
+          <div class="hh-card p-6">
+            <div class="pb-4 mb-4 border-b border-[#E3E8E8]">
+              <h3 class="text-base font-bold text-[#142022]">Generate Event QR Check-In Pass</h3>
+              <p class="text-xs text-[#707D7F] mt-1">Create a time-limited check-in code (valid 6 hours) for on-site attendance verification.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 max-w-xl">
+              <select id="qrEventSelect" aria-label="Select event for QR check-in" class="hh-select flex-1"></select>
+              <button type="button" id="generateQrBtn" class="hh-btn hh-btn-primary shrink-0">
+                Generate Check-In QR
+              </button>
+            </div>
+
+            <div id="qrPreviewBox" class="hidden mt-5 p-5 rounded-xl bg-[#F4F8F8] border border-[#E3E8E8] items-center gap-5 max-w-xl">
+              <div id="qrCodeCanvas" class="bg-white p-2.5 rounded-lg border border-[#CBD3D4] shrink-0"></div>
+              <div>
+                <p class="text-sm font-bold text-[#142022]" id="qrEventLabel"></p>
+                <p class="text-xs text-[#4B585A] mt-1.5">
+                  Check-In Code:
+                  <code id="qrEventCode" class="font-mono-code bg-white px-2 py-0.5 rounded border border-[#CBD3D4] font-semibold text-[#0F6976]"></code>
+                </p>
+                <p class="text-xs text-[#707D7F] mt-2">Volunteers can enter this code on their dashboard to record attendance automatically.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: Attendance System -->
+        <section id="panel-attendance" class="admin-panel hidden hh-card p-6">
+          <div class="pb-4 mb-5 border-b border-[#E3E8E8]">
+            <h2 class="text-base font-bold text-[#142022]" data-i18n="attendanceHeading">Attendance &amp; Activity Updates</h2>
+            <p class="text-xs text-[#707D7F] mt-1">Verified QR check-ins and manual coordinator logs.</p>
+          </div>
+
+          <div class="hh-table-wrap">
+            <table class="hh-table">
+              <thead>
+                <tr>
+                  <th>Volunteer</th>
+                  <th>Event</th>
+                  <th>Status</th>
+                  <th>Activity Update</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PANEL 4: Donation Details Ledger -->
+        <section id="panel-donations" class="admin-panel hidden hh-card p-6">
+          <div class="pb-4 mb-5 border-b border-[#E3E8E8]">
+            <h2 class="text-base font-bold text-[#142022]" data-i18n="donationsLedgerHeading">Donation Records</h2>
+            <p class="text-xs text-[#707D7F] mt-1">Ledger of community contributions across partner NGOs.</p>
+          </div>
+
+          <div class="hh-table-wrap">
+            <table class="hh-table">
+              <thead>
+                <tr>
+                  <th>Donor Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Address</th>
+                  <th>NGO</th>
+                  <th>Amount (₹)</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="donationsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
 
   <!-- MODAL: Record Attendance -->
   <div id="attendance-modal" role="dialog" aria-modal="true" aria-labelledby="attendance-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center hh-modal-backdrop p-4">
     <div class="hh-modal-panel max-w-md w-full p-6">
-      <div class="flex items-center justify-between pb-3 border-b border-[#DFDCD3]">
-        <h3 id="attendance-modal-title" class="text-base font-bold text-[#121815]">Record Attendance &amp; Update</h3>
-        <button type="button" aria-label="Close attendance dialog" onclick="closeAdminModal('attendance-modal')" class="w-8 h-8 rounded border border-transparent hover:border-[#DFDCD3] text-[#48534D] hover:bg-[#F6F4EF] flex items-center justify-center">&times;</button>
+      <div class="flex items-center justify-between pb-3 border-b border-[#E3E8E8]">
+        <h3 id="attendance-modal-title" class="text-base font-bold text-[#142022]">Record Attendance &amp; Update</h3>
+        <button type="button" aria-label="Close attendance dialog" onclick="closeAdminModal('attendance-modal')" class="w-8 h-8 rounded-full text-[#4B585A] hover:bg-[#EFF3F4] flex items-center justify-center">&times;</button>
       </div>
       <form id="attendanceForm" class="mt-4 space-y-3.5">
         <div>
@@ -288,9 +321,9 @@
   <!-- MODAL: Add Upcoming Event -->
   <div id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center hh-modal-backdrop p-4">
     <div class="hh-modal-panel max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-[#DFDCD3]">
-        <h3 id="event-modal-title" class="text-base font-bold text-[#121815]">Add Upcoming Event</h3>
-        <button type="button" aria-label="Close event dialog" onclick="closeAdminModal('event-modal')" class="w-8 h-8 rounded border border-transparent hover:border-[#DFDCD3] text-[#48534D] hover:bg-[#F6F4EF] flex items-center justify-center">&times;</button>
+      <div class="flex items-center justify-between pb-3 border-b border-[#E3E8E8]">
+        <h3 id="event-modal-title" class="text-base font-bold text-[#142022]">Add Upcoming Event</h3>
+        <button type="button" aria-label="Close event dialog" onclick="closeAdminModal('event-modal')" class="w-8 h-8 rounded-full text-[#4B585A] hover:bg-[#EFF3F4] flex items-center justify-center">&times;</button>
       </div>
       <form id="eventForm" class="mt-4 space-y-3.5">
         <div>
@@ -299,7 +332,7 @@
         </div>
         <div>
           <label for="eventNgo" class="hh-label">Host NGO</label>
-          <input type="text" id="eventNgo" readonly required class="hh-input bg-[#F6F4EF] text-[#707A74]" />
+          <input type="text" id="eventNgo" readonly required class="hh-input bg-[#F4F8F8] text-[#707D7F]" />
         </div>
         <div>
           <label for="eventCategory" class="hh-label">Category</label>
@@ -344,9 +377,16 @@
       document.getElementById('panel-' + tabName).classList.remove('hidden');
 
       document.querySelectorAll('.admin-tab').forEach(btn => {
-        btn.className = 'admin-tab py-3 text-sm font-medium border-b-2 border-transparent text-[#48534D] hover:text-[#121815] transition-colors';
+        btn.classList.remove('is-active');
       });
-      document.getElementById('tab-btn-' + tabName).className = 'admin-tab py-3 text-sm font-semibold border-b-2 border-[#153B2E] text-[#153B2E] transition-colors';
+      document.getElementById('tab-btn-' + tabName).classList.add('is-active');
+
+      document.querySelectorAll('.mobile-admin-tab').forEach(btn => {
+        const active = btn.dataset.mobileTab === tabName;
+        btn.className = active
+          ? 'mobile-admin-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#0F6976] border border-[#0F6976]'
+          : 'mobile-admin-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EFF3F4] text-[#4B585A]';
+      });
     }
 
     function openAdminModal(id) {

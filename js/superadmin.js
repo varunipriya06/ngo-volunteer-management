@@ -6,8 +6,8 @@ function setSuperadminStatus(message, isError = true) {
     return;
   }
   status.className = isError
-    ? "rounded-md border border-[#EABDBD] bg-[#FCEEEE] px-4 py-3 text-sm font-medium text-[#8B1E1E]"
-    : "rounded-md border border-[#B6C9BE] bg-[#E6EFEA] px-4 py-3 text-sm font-medium text-[#153B2E]";
+    ? "rounded-xl border border-[#F4BEBE] bg-[#FDECEC] px-4 py-3 text-sm font-medium text-[#991B1B]"
+    : "rounded-xl border border-[#B8DEC9] bg-[#E6F4EE] px-4 py-3 text-sm font-medium text-[#0F6042]";
 }
 
 function renderApplications(applications) {
@@ -20,7 +20,7 @@ function renderApplications(applications) {
   const tbody = document.getElementById("applicationsTableBody");
   tbody.replaceChildren();
   if (!applications.length) {
-    tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-sm text-[#707A74]">No NGO applications submitted yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-sm text-[#707D7F]">No NGO applications submitted yet.</td></tr>';
     return;
   }
 
@@ -33,20 +33,20 @@ function renderApplications(applications) {
         : "hh-badge-pending";
     const submittedAt = new Date(application.submittedAt).toLocaleDateString();
     row.innerHTML = `
-      <td class="font-semibold text-[#121815]">${Api.escapeHtml(application.name)}</td>
-      <td class="font-mono-code text-xs font-medium text-[#48534D]">${Api.escapeHtml(application.regId)}</td>
-      <td class="text-[#48534D]">${Api.escapeHtml(application.city)}<br><span class="text-xs text-[#707A74]">${Api.escapeHtml(application.email)}</span></td>
+      <td class="font-semibold text-[#142022]">${Api.escapeHtml(application.name)}</td>
+      <td class="font-mono-code text-xs font-medium text-[#4B585A]">${Api.escapeHtml(application.regId)}</td>
+      <td class="text-[#4B585A]">${Api.escapeHtml(application.city)}<br><span class="text-xs text-[#707D7F]">${Api.escapeHtml(application.email)}</span></td>
       <td>
-        <a class="hh-btn hh-btn-secondary hh-btn-sm text-xs text-[#153B2E]"
+        <a class="hh-btn hh-btn-secondary hh-btn-sm text-xs text-[#0F6976]"
           href="/api/superadmin/applications/${encodeURIComponent(application.id)}/document">Download ${Api.escapeHtml(application.documentName)}</a>
-        <div class="mt-1.5 text-[11px] text-[#707A74] tabular-nums">Submitted ${Api.escapeHtml(submittedAt)}</div>
+        <div class="mt-1.5 text-[11px] text-[#707D7F] tabular-nums">Submitted ${Api.escapeHtml(submittedAt)}</div>
       </td>
       <td><span class="hh-badge ${statusClass}">${Api.escapeHtml(application.status)}</span></td>
       <td class="text-right whitespace-nowrap">
         ${application.status === "Pending"
           ? `<button type="button" data-application-id="${Api.escapeHtml(application.id)}" data-next-status="Verified" class="hh-btn hh-btn-primary hh-btn-sm">Approve</button>
              <button type="button" data-application-id="${Api.escapeHtml(application.id)}" data-next-status="Rejected" class="ml-1.5 hh-btn hh-btn-danger-outline hh-btn-sm">Reject</button>`
-          : '<span class="text-xs text-[#707A74]">Decision recorded</span>'}
+          : '<span class="text-xs text-[#707D7F]">Decision recorded</span>'}
       </td>`;
     tbody.appendChild(row);
   });

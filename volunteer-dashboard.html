@@ -7,148 +7,174 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link rel="stylesheet" href="css/app.css">
 </head>
-<body class="antialiased selection:bg-[#153B2E] selection:text-white">
+<body class="antialiased selection:bg-[#0F6976] selection:text-white">
 
-  <!-- Top Navigation Bar -->
-  <header class="hh-header">
-    <div class="hh-container h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3">
-        <div class="w-9 h-9 flex items-center justify-center border border-[#DFDCD3] rounded-md bg-[#F6F4EF]">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" aria-hidden="true">
-            <path d="M32 37.5C32 37.5 18.5 28.8 18.5 19.2C18.5 14.9 21.9 11.5 26.1 11.5C28.6 11.5 30.8 12.7 32 14.6C33.2 12.7 35.4 11.5 37.9 11.5C42.1 11.5 45.5 14.9 45.5 19.2C45.5 28.8 32 37.5 32 37.5Z" fill="#153B2E"/>
-            <path d="M12.5 23.5C11.2 23.8 10.3 25.1 10.6 26.4L13.1 38.2C13.7 41.1 15.4 43.7 17.9 45.4L25.8 50.8C27.2 51.7 29 51.2 29.7 49.7C30.3 48.4 29.8 46.9 28.6 46.1L21.9 41.6C20.5 40.7 19.6 39.2 19.3 37.6L17.9 30.8L23.2 35.5C24.3 36.5 26 36.4 26.9 35.2C27.8 34.1 27.6 32.4 26.5 31.5L16.3 23.9C15.2 23.1 13.8 23.2 12.5 23.5Z" fill="#153B2E"/>
-            <path d="M51.5 23.5C52.8 23.8 53.7 25.1 53.4 26.4L50.9 38.2C50.3 41.1 48.6 43.7 46.1 45.4L38.2 50.8C36.8 51.7 35 51.2 34.3 49.7C33.7 48.4 34.2 46.9 35.4 46.1L42.1 41.6C43.5 40.7 44.4 39.2 44.7 37.6L46.1 30.8L40.8 35.5C39.7 36.5 38 36.4 37.1 35.2C36.2 34.1 36.4 32.4 37.5 31.5L47.7 23.9C48.8 23.1 50.2 23.2 51.5 23.5Z" fill="#153B2E"/>
-          </svg>
-        </div>
-        <div>
-          <span class="text-[17px] font-bold text-[#121815] block leading-none">Hands Of Hope</span>
-          <span class="text-[11px] font-medium text-[#153B2E] mt-1 block" data-i18n="volunteerDashboardTitle">Volunteer Dashboard</span>
-        </div>
-      </a>
+  <div class="hh-shell">
 
-      <div class="flex items-center gap-2.5">
-        <a href="index.html" class="hidden sm:inline-flex hh-btn hh-btn-ghost hh-btn-sm">
-          &larr; Explore Drives
-        </a>
-        <select id="langSelect" aria-label="Language Selector" class="hh-select w-auto min-h-[2.125rem] py-1 px-2.5 text-xs font-medium">
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-          <option value="kn">ಕನ್ನಡ</option>
-        </select>
-        <button id="volLogoutBtn" type="button" data-i18n="logoutBtn" class="hh-btn hh-btn-secondary hh-btn-sm">
-          Logout
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="hh-container py-8 space-y-6">
-
-    <!-- Page Title Header -->
-    <div class="pb-4 border-b border-[#DFDCD3] flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-      <div>
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#9C6B2F]">Volunteer Portal</div>
-        <h1 class="font-display mt-1 text-[28px] sm:text-[32px] font-semibold text-[#121815] leading-tight">
-          Personal Impact &amp; Attendance Record
-        </h1>
-      </div>
-      <a href="index.html#opportunities-section" class="hh-btn hh-btn-secondary hh-btn-sm self-start sm:self-auto">
-        Browse Open Drives &rarr;
-      </a>
-    </div>
-
-    <p id="volunteer-status" role="status" aria-live="polite" class="empty:hidden text-sm font-medium px-4 py-2.5 rounded border border-[#DFDCD3] bg-white text-[#8B1E1E]"></p>
-
-    <!-- 3-Column Unified KPI Strip -->
-    <section class="bg-white border border-[#DFDCD3] rounded-md">
-      <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#DFDCD3]">
-        <div class="p-5 sm:p-6">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Events Participated</div>
-          <div id="vol-stat-events" class="mt-2 text-3xl font-bold text-[#121815] tabular-nums">0</div>
-          <div class="mt-1 text-xs text-[#48534D]">Confirmed attendance entries</div>
-        </div>
-        <div class="p-5 sm:p-6">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Confirmed Impact Hours</div>
-          <div id="vol-stat-hours" class="mt-2 text-3xl font-bold text-[#153B2E] tabular-nums">0 hrs</div>
-          <div class="mt-1 text-xs text-[#48534D]">Eligible for PDF certification</div>
-        </div>
-        <div class="p-5 sm:p-6">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Active Skills</div>
-          <div id="vol-stat-skills" class="mt-2 text-3xl font-bold text-[#121815] tabular-nums">0</div>
-          <div class="mt-1 text-xs text-[#48534D]">Registered capability tags</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Top Row: Profile + Activity Graph -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <section class="lg:col-span-5 hh-card p-6 flex flex-col justify-between">
-        <div>
-          <div class="pb-3 mb-4 border-b border-[#DFDCD3]">
-            <h2 class="text-base font-bold text-[#121815]" data-i18n="volProfileHeading">My Volunteer Profile</h2>
+    <!-- Left Sidebar -->
+    <aside id="vol-sidebar" class="hh-sidebar hidden lg:flex sticky top-0 h-screen z-30">
+      <div class="p-4">
+        <a href="index.html" class="flex items-center gap-2.5 px-2 py-2 mb-5">
+          <div class="w-9 h-9 rounded-full bg-[#E6F2F4] border border-[#B3D5DA] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" aria-hidden="true">
+              <path d="M32 37.5C32 37.5 18.5 28.8 18.5 19.2C18.5 14.9 21.9 11.5 26.1 11.5C28.6 11.5 30.8 12.7 32 14.6C33.2 12.7 35.4 11.5 37.9 11.5C42.1 11.5 45.5 14.9 45.5 19.2C45.5 28.8 32 37.5 32 37.5Z" fill="#0F6976"/>
+              <path d="M12.5 23.5C11.2 23.8 10.3 25.1 10.6 26.4L13.1 38.2C13.7 41.1 15.4 43.7 17.9 45.4L25.8 50.8C27.2 51.7 29 51.2 29.7 49.7C30.3 48.4 29.8 46.9 28.6 46.1L21.9 41.6C20.5 40.7 19.6 39.2 19.3 37.6L17.9 30.8L23.2 35.5C24.3 36.5 26 36.4 26.9 35.2C27.8 34.1 27.6 32.4 26.5 31.5L16.3 23.9C15.2 23.1 13.8 23.2 12.5 23.5Z" fill="#0F6976"/>
+              <path d="M51.5 23.5C52.8 23.8 53.7 25.1 53.4 26.4L50.9 38.2C50.3 41.1 48.6 43.7 46.1 45.4L38.2 50.8C36.8 51.7 35 51.2 34.3 49.7C33.7 48.4 34.2 46.9 35.4 46.1L42.1 41.6C43.5 40.7 44.4 39.2 44.7 37.6L46.1 30.8L40.8 35.5C39.7 36.5 38 36.4 37.1 35.2C36.2 34.1 36.4 32.4 37.5 31.5L47.7 23.9C48.8 23.1 50.2 23.2 51.5 23.5Z" fill="#0F6976"/>
+            </svg>
           </div>
-          <div id="volunteerProfileDetails"></div>
-        </div>
-        <button id="downloadCertBtn" type="button" class="mt-6 hh-btn hh-btn-primary w-full">
-          Download Contribution Certificate (PDF)
+          <span class="sidebar-label text-[18px] font-extrabold tracking-tight text-[#0F6976]">Hands Of Hope</span>
+        </a>
+
+        <nav class="space-y-1" aria-label="Volunteer navigation">
+          <a href="index.html" class="hh-nav-item">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.8 9.2l-1.9 4.7-4.7 1.9 1.9-4.7 4.7-1.9z"/>
+            </svg>
+            <span class="sidebar-label">Explore Opportunities</span>
+          </a>
+
+          <a href="#volunteerProfileDetails" class="hh-nav-item is-active">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <span class="sidebar-label">My Volunteer Portal</span>
+          </a>
+
+          <a href="#qrCheckInForm" class="hh-nav-item">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4"/>
+            </svg>
+            <span class="sidebar-label">Attendance &amp; QR</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-[#E3E8E8]">
+        <button id="volLogoutBtn" type="button" class="hh-nav-item">
+          <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          <span class="sidebar-label" data-i18n="logoutBtn">Logout</span>
         </button>
-      </section>
+      </div>
+    </aside>
 
-      <section class="lg:col-span-7 hh-card p-6">
-        <div class="pb-3 mb-4 border-b border-[#DFDCD3] flex items-center justify-between gap-2">
-          <h2 class="text-base font-bold text-[#121815]" data-i18n="volActivityChartHeading">Participation &amp; Activity Graph</h2>
-          <span class="text-[11px] font-medium text-[#707A74]">Verified hours by cause</span>
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="hh-topbar">
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="lg:hidden font-bold text-[#0F6976] text-base">Hands Of Hope</a>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-[#142022]" data-i18n="volunteerDashboardTitle">Volunteer Dashboard</h1>
+          </div>
         </div>
-        <canvas id="activityChart" height="150" role="img" aria-label="Confirmed volunteer hours by opportunity category"></canvas>
-      </section>
+
+        <div class="flex items-center gap-2.5">
+          <a href="index.html" class="hh-btn hh-btn-secondary hh-btn-sm">
+            &larr; Explore Drives
+          </a>
+          <select id="langSelect" aria-label="Language Selector" class="hh-select w-auto min-h-[2.125rem] py-1 px-3 text-xs font-medium rounded-full">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-5xl w-full mx-auto space-y-6">
+        <p id="volunteer-status" role="status" aria-live="polite" class="empty:hidden text-sm font-medium px-4 py-2.5 rounded-xl border border-[#E3E8E8] bg-white text-[#991B1B]"></p>
+
+        <!-- 3-Column KPI Strip -->
+        <section class="hh-card">
+          <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E3E8E8]">
+            <div class="p-5">
+              <div class="text-xs font-semibold text-[#707D7F]">Events Participated</div>
+              <div id="vol-stat-events" class="mt-1.5 text-2xl font-bold text-[#142022] tabular-nums">0</div>
+              <div class="mt-0.5 text-xs text-[#707D7F]">Confirmed attendance entries</div>
+            </div>
+            <div class="p-5">
+              <div class="text-xs font-semibold text-[#707D7F]">Confirmed Impact Hours</div>
+              <div id="vol-stat-hours" class="mt-1.5 text-2xl font-bold text-[#0F6976] tabular-nums">0 hrs</div>
+              <div class="mt-0.5 text-xs text-[#707D7F]">Eligible for PDF certification</div>
+            </div>
+            <div class="p-5">
+              <div class="text-xs font-semibold text-[#707D7F]">Active Skills</div>
+              <div id="vol-stat-skills" class="mt-1.5 text-2xl font-bold text-[#142022] tabular-nums">0</div>
+              <div class="mt-0.5 text-xs text-[#707D7F]">Registered capability tags</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Top Row: Profile + Activity Graph -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <section class="lg:col-span-5 hh-card p-6 flex flex-col justify-between">
+            <div>
+              <h2 class="text-base font-bold text-[#142022] pb-3 mb-4 border-b border-[#E3E8E8]" data-i18n="volProfileHeading">My Volunteer Profile</h2>
+              <div id="volunteerProfileDetails"></div>
+            </div>
+            <button id="downloadCertBtn" type="button" class="mt-6 hh-btn hh-btn-primary w-full">
+              Download Contribution Certificate (PDF)
+            </button>
+          </section>
+
+          <section class="lg:col-span-7 hh-card p-6">
+            <div class="pb-3 mb-4 border-b border-[#E3E8E8] flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-[#142022]" data-i18n="volActivityChartHeading">Participation &amp; Activity Graph</h2>
+              <span class="text-xs text-[#707D7F]">Verified hours by cause</span>
+            </div>
+            <canvas id="activityChart" height="150" role="img" aria-label="Confirmed volunteer hours by opportunity category"></canvas>
+          </section>
+        </div>
+
+        <!-- Attendance & QR Check-In -->
+        <section class="hh-card p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-[#E3E8E8]">
+            <div>
+              <h2 class="text-base font-bold text-[#142022]" data-i18n="volAttendanceHeading">My Event Attendance &amp; QR Check-In</h2>
+              <p class="text-xs text-[#707D7F] mt-1">Verify your attendance on-site using the coordinator's QR pass code.</p>
+            </div>
+            <form id="qrCheckInForm" class="flex gap-2 w-full md:w-auto" aria-label="Check in to an opportunity">
+              <input
+                type="text"
+                id="checkInCodeInput"
+                aria-label="Event check-in code"
+                autocomplete="off"
+                placeholder="Code (e.g., CHK-LAKECL-2026)"
+                required
+                class="hh-input font-mono-code md:w-64 rounded-full"
+              />
+              <button type="submit" class="hh-btn hh-btn-primary shrink-0">
+                Verify Check-In
+              </button>
+            </form>
+          </div>
+
+          <div class="hh-table-wrap">
+            <table class="hh-table">
+              <thead>
+                <tr>
+                  <th>Event Name</th>
+                  <th>Status</th>
+                  <th>Activity Remark</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="myAttendanceTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
     </div>
-
-    <!-- Bottom Row: QR Check-In & Attendance Ledger -->
-    <section class="hh-card p-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-[#DFDCD3]">
-        <div>
-          <h2 class="text-base font-bold text-[#121815]" data-i18n="volAttendanceHeading">My Event Attendance &amp; QR Check-In</h2>
-          <p class="text-xs text-[#707A74] mt-1">Verify your attendance on-site using the coordinator's QR pass code.</p>
-        </div>
-        <form id="qrCheckInForm" class="flex gap-2 w-full md:w-auto" aria-label="Check in to an opportunity">
-          <input
-            type="text"
-            id="checkInCodeInput"
-            aria-label="Event check-in code"
-            autocomplete="off"
-            placeholder="Code (e.g., CHK-LAKECL-2026)"
-            required
-            class="hh-input font-mono-code md:w-64"
-          />
-          <button type="submit" class="hh-btn hh-btn-primary shrink-0">
-            Verify Check-In
-          </button>
-        </form>
-      </div>
-
-      <div class="hh-table-wrap">
-        <table class="hh-table">
-          <thead>
-            <tr>
-              <th>Event Name</th>
-              <th>Status</th>
-              <th>Activity Remark</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="myAttendanceTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
+  </div>
 
   <script src="js/api.js"></script>
   <script src="js/i18n.js"></script>

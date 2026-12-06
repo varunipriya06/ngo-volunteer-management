@@ -2,6 +2,8 @@ let opportunities = [];
 let selectedCategory = "All";
 let searchQuery = "";
 let showAllOpportunities = false;
+let currentPage = 1;
+const PAGE_SIZE = 3;
 let bookmarkedIds = new Set();
 let appliedIds = new Set();
 let currentUser = null;
@@ -10,9 +12,9 @@ let selectedAuthRole = "volunteer";
 let lastFocusedElement = null;
 
 const categoryStyles = {
-  "Tree Plantation": ["bg-[#E6EFEA]", "text-[#153B2E]", "border-[#B6C9BE]"],
-  "Social Welfare": ["bg-[#EEF2F6]", "text-[#1F3A52]", "border-[#C7D4E2]"],
-  Education: ["bg-[#F8F2E8]", "text-[#7A511D]", "border-[#E0CFAF]"]
+  "Tree Plantation": ["bg-[#E6F4EE]", "text-[#0F6042]", "border-[#B8DEC9]"],
+  "Social Welfare": ["bg-[#E6F2F4]", "text-[#0F6976]", "border-[#B3D5DA]"],
+  Education: ["bg-[#FEF5E7]", "text-[#8A5300]", "border-[#F2D6A2]"]
 };
 
 function renderOpportunities() {
@@ -30,15 +32,32 @@ function renderOpportunities() {
     ].some((value) => value.toLowerCase().includes(query));
     return categoryMatches && searchMatches;
   });
-  const visible = showAllOpportunities || selectedCategory !== "All" || query
-    ? filtered
-    : filtered.slice(0, 3);
+
+  const totalItems = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  let visible;
+  let rangeStart = 0;
+  let rangeEnd = 0;
+  if (showAllOpportunities || selectedCategory !== "All" || query) {
+    visible = filtered;
+    rangeStart = totalItems ? 1 : 0;
+    rangeEnd = totalItems;
+  } else {
+    const startIdx = (currentPage - 1) * PAGE_SIZE;
+    visible = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+    rangeStart = totalItems ? startIdx + 1 : 0;
+    rangeEnd = startIdx + visible.length;
+  }
+
+  renderPagination(totalItems, rangeStart, rangeEnd, totalPages);
 
   if (!visible.length) {
     grid.innerHTML = `
-      <div class="col-span-full hh-card p-10 text-center">
-        <p class="text-base font-bold text-[#121815]">No matching opportunities found</p>
-        <p class="text-sm text-[#707A74] mt-1">Try clearing your search filter or exploring all causes.</p>
+      <div class="hh-card p-10 text-center">
+        <p class="text-base font-bold text-[#142022]">No matching opportunities found</p>
+        <p class="text-sm text-[#707D7F] mt-1">Try clearing your search filter or exploring all causes.</p>
         <button type="button" data-action="reset" class="mt-4 hh-btn hh-btn-primary hh-btn-sm">Reset Filters</button>
       </div>`;
     updateDashboardCounts();
@@ -46,7 +65,6 @@ function renderOpportunities() {
   }
 
   grid.innerHTML = visible.map((opportunity) => {
-    const [badgeBg, badgeText, badgeBorder] = categoryStyles[opportunity.category] || categoryStyles.Education;
     const isSaved = bookmarkedIds.has(opportunity.id);
     const isApplied = appliedIds.has(opportunity.id) || opportunity.hasApplied;
     const safeId = Api.escapeHtml(opportunity.id);
@@ -56,70 +74,108 @@ function renderOpportunities() {
     const safeLocation = Api.escapeHtml(opportunity.location);
     const safeDate = Api.escapeHtml(opportunity.date);
     const safeNgo = Api.escapeHtml(opportunity.ngo);
-    const listingStatus = opportunity.verified ? "Verified NGO" : "Sample listing";
-    const statusClass = opportunity.verified ? "text-[#153B2E]" : "text-[#707A74]";
 
     return `
-      <article class="hh-card overflow-hidden flex flex-col justify-between group">
-        <div>
-          <div class="aspect-[16/9] w-full overflow-hidden bg-[#ECE8DF] border-b border-[#DFDCD3] relative">
+      <article class="hh-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#B3D5DA] transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 flex-1 min-w-0">
+          <!-- Thumbnail -->
+          <div class="w-full sm:w-40 h-28 rounded-xl overflow-hidden bg-[#EFF3F4] relative shrink-0">
             <img src="${safeImage}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover" />
-            <button type="button" data-action="bookmark" data-id="${safeId}" aria-label="${isSaved ? "Remove saved opportunity" : "Save opportunity"}"
-              aria-pressed="${isSaved}" class="absolute top-3 right-3 w-8 h-8 rounded bg-white border border-[#C5C0B4] text-[#48534D] hover:text-[#153B2E] hover:border-[#153B2E] flex items-center justify-center transition-colors">
-              <svg class="w-4 h-4 ${isSaved ? "fill-[#153B2E] text-[#153B2E]" : "fill-none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-              </svg>
-            </button>
+            <span class="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#142022]/80 text-white">
+              ${opportunity.verified ? "&#10003; Verified" : "Sample"}
+            </span>
           </div>
 
-          <div class="p-5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="hh-badge ${badgeBg} ${badgeText} ${badgeBorder}">${safeCategory}</span>
-              <span class="text-[11px] font-semibold ${statusClass}">${listingStatus}</span>
+          <!-- Opportunity Details -->
+          <div class="flex-1 min-w-0">
+            <h3 class="text-[16px] font-bold text-[#142022] leading-snug">${safeTitle}</h3>
+            <p class="text-xs font-medium text-[#4B585A] mt-0.5">${safeNgo}</p>
+
+            <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#707D7F]">
+              <span class="inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-[#707D7F] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>${safeLocation}</span>
+              </span>
+              <span class="tabular-nums">${safeDate}</span>
             </div>
 
-            <h3 class="mt-3 text-[17px] font-bold text-[#121815] leading-snug line-clamp-2">${safeTitle}</h3>
-            <p class="mt-1 text-xs font-medium text-[#707A74]">${safeNgo}</p>
-
-            <dl class="mt-4 pt-3 border-t border-[#DFDCD3] grid grid-cols-2 gap-2 text-xs text-[#48534D]">
-              <div>
-                <dt class="text-[10px] font-semibold uppercase tracking-wider text-[#707A74]">Location</dt>
-                <dd class="mt-0.5 font-medium text-[#121815] truncate">${safeLocation}</dd>
-              </div>
-              <div>
-                <dt class="text-[10px] font-semibold uppercase tracking-wider text-[#707A74]">Date</dt>
-                <dd class="mt-0.5 font-medium text-[#121815] tabular-nums truncate">${safeDate}</dd>
-              </div>
-            </dl>
+            <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <span class="hh-tag">${safeCategory}</span>
+              <span class="hh-tag tabular-nums">+${opportunity.hours} Hrs</span>
+              <span class="hh-tag tabular-nums">${opportunity.spots} spots left</span>
+            </div>
           </div>
         </div>
 
-        <div class="px-5 py-3.5 bg-[#F6F4EF] border-t border-[#DFDCD3] flex items-center justify-between gap-3">
-          <span class="font-mono-code text-[11px] font-medium text-[#48534D] tabular-nums">${opportunity.hours}h &middot; ${opportunity.spots} spots</span>
+        <!-- Right Action Column -->
+        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0 sm:self-stretch pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E3E8E8]">
+          <button type="button" data-action="bookmark" data-id="${safeId}" aria-label="${isSaved ? "Remove saved opportunity" : "Save opportunity"}"
+            aria-pressed="${isSaved}" class="w-9 h-9 rounded-full bg-[#F4F8F8] border border-[#E3E8E8] text-[#4B585A] hover:border-[#0F6976] hover:text-[#0F6976] flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4 ${isSaved ? "fill-[#0F6976] text-[#0F6976]" : "fill-none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+            </svg>
+          </button>
+
           ${isApplied
-            ? '<span class="hh-badge hh-badge-verified">✓ Applied</span>'
-            : `<button type="button" data-action="apply" data-id="${safeId}" class="hh-btn hh-btn-primary hh-btn-sm">Apply</button>`}
+            ? '<span class="hh-badge hh-badge-verified px-4 py-1.5">&#10003; Applied</span>'
+            : `<button type="button" data-action="apply" data-id="${safeId}" class="hh-btn hh-btn-primary px-6">Apply</button>`}
         </div>
       </article>`;
   }).join("");
   updateDashboardCounts();
 }
 
+function renderPagination(totalItems, rangeStart, rangeEnd, totalPages) {
+  const summary = document.getElementById("pagination-summary");
+  const controls = document.getElementById("pagination-controls");
+  if (summary) {
+    summary.textContent = `Showing ${rangeStart}–${rangeEnd} of ${totalItems}`;
+  }
+  if (!controls) return;
+
+  if (showAllOpportunities || selectedCategory !== "All" || searchQuery.trim() || totalPages <= 1) {
+    controls.replaceChildren();
+    return;
+  }
+
+  let html = `
+    <button type="button" data-page="${Math.max(1, currentPage - 1)}" ${currentPage === 1 ? "disabled" : ""} aria-label="Previous page"
+      class="w-7 h-7 rounded-full flex items-center justify-center text-[#4B585A] hover:bg-[#EFF3F4] disabled:opacity-40">&lsaquo;</button>`;
+  for (let p = 1; p <= totalPages; p++) {
+    html += p === currentPage
+      ? `<button type="button" data-page="${p}" aria-current="page" class="w-7 h-7 rounded-full text-xs font-bold border border-[#0F6976] text-[#0F6976] bg-white">${p}</button>`
+      : `<button type="button" data-page="${p}" class="w-7 h-7 rounded-full text-xs font-medium text-[#4B585A] hover:bg-[#EFF3F4]">${p}</button>`;
+  }
+  html += `
+    <button type="button" data-page="${Math.min(totalPages, currentPage + 1)}" ${currentPage === totalPages ? "disabled" : ""} aria-label="Next page"
+      class="w-7 h-7 rounded-full flex items-center justify-center text-[#4B585A] hover:bg-[#EFF3F4] disabled:opacity-40">&rsaquo;</button>`;
+  controls.innerHTML = html;
+}
+
 function filterByCategory(category) {
   selectedCategory = category;
+  currentPage = 1;
   document.querySelectorAll(".cat-pill").forEach((button) => {
     const active = button.dataset.cat === category;
     button.className = active
-      ? "cat-pill active px-3 py-1.5 rounded text-xs font-semibold bg-[#153B2E] text-white border border-[#153B2E] transition-colors"
-      : "cat-pill px-3 py-1.5 rounded text-xs font-medium bg-white text-[#48534D] border border-[#C5C0B4] hover:border-[#153B2E] transition-colors";
+      ? "cat-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#0F6976] border border-[#0F6976] transition-colors"
+      : "cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#EFF3F4] text-[#4B585A] border border-transparent hover:border-[#CBD3D4] transition-colors";
     button.setAttribute("aria-pressed", String(active));
   });
   renderOpportunities();
 }
 
+function toggleFilterChips() {
+  const bar = document.getElementById("category-filters");
+  if (bar) bar.classList.toggle("hidden");
+}
+
 function toggleViewAll() {
   showAllOpportunities = !showAllOpportunities;
-  document.getElementById("view-all-text").textContent = showAllOpportunities ? "Show Featured" : "View All";
+  document.getElementById("view-all-text").textContent = showAllOpportunities ? "Show Paged" : "View All";
   renderOpportunities();
 }
 
@@ -127,21 +183,101 @@ function resetFilters() {
   selectedCategory = "All";
   searchQuery = "";
   showAllOpportunities = false;
+  currentPage = 1;
   const searchInput = document.getElementById("global-search-input");
   if (searchInput) searchInput.value = "";
   document.getElementById("view-all-text").textContent = "View All";
   filterByCategory("All");
 }
 
+function setActiveSidebarNav(section) {
+  const navHome = document.getElementById("nav-home");
+  const navExplore = document.getElementById("nav-explore");
+  const overview = document.getElementById("home-overview");
+  const isHome = section === "home";
+  if (navHome) navHome.classList.toggle("is-active", isHome);
+  if (navExplore) navExplore.classList.toggle("is-active", !isHome);
+  if (overview) overview.classList.toggle("hidden", !isHome);
+}
+
+function focusExploreSection(event) {
+  if (event) event.preventDefault();
+  setActiveSidebarNav("explore");
+  scrollToOpportunities();
+}
+
 function resetToHome(event) {
   if (event) event.preventDefault();
   resetFilters();
+  setActiveSidebarNav("home");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function handleSearchInput(value) {
   searchQuery = value;
+  currentPage = 1;
   renderOpportunities();
+}
+
+function toggleSidebar() {
+  const sidebar = document.getElementById("app-sidebar");
+  const icon = document.getElementById("sidebar-collapse-icon");
+  if (!sidebar) return;
+  sidebar.classList.toggle("is-collapsed");
+  if (icon) icon.classList.toggle("rotate-180");
+}
+
+function renderAuthUI() {
+  const guestBox = document.getElementById("topbar-auth-guest");
+  const userBox = document.getElementById("topbar-auth-user");
+  const sidebarLabel = document.getElementById("sidebar-auth-label");
+
+  if (currentUser) {
+    if (guestBox) guestBox.classList.add("hidden");
+    if (userBox) {
+      userBox.classList.remove("hidden");
+      userBox.classList.add("flex");
+    }
+    const nameEl = document.getElementById("topbar-user-name");
+    const avatarEl = document.getElementById("topbar-user-avatar");
+    const dashLink = document.getElementById("topbar-dashboard-link");
+    const displayName = currentUser.name || currentUser.email || "User";
+    if (nameEl) nameEl.textContent = displayName;
+    if (avatarEl) avatarEl.textContent = displayName.trim().charAt(0).toUpperCase();
+    if (dashLink) {
+      dashLink.href = currentUser.role === "ngo_admin"
+        ? "admin-dashboard.html"
+        : currentUser.role === "super_admin"
+          ? "superadmin.html"
+          : "volunteer-dashboard.html";
+    }
+    if (sidebarLabel) sidebarLabel.textContent = "Log out";
+  } else {
+    if (guestBox) guestBox.classList.remove("hidden");
+    if (userBox) {
+      userBox.classList.add("hidden");
+      userBox.classList.remove("flex");
+    }
+    if (sidebarLabel) sidebarLabel.textContent = "Sign In";
+  }
+}
+
+async function handleSidebarAuthAction() {
+  if (currentUser) {
+    try {
+      await Api.logout();
+      currentUser = null;
+      appliedIds.clear();
+      bookmarkedIds.clear();
+      renderAuthUI();
+      renderOpportunities();
+      showToast("Signed out.");
+    } catch (error) {
+      showToast(error.message);
+    }
+    return;
+  }
+  openAuthModal("login");
 }
 
 async function toggleBookmark(id) {
@@ -299,11 +435,19 @@ function openAuthModal(mode = "login") {
 }
 
 function openNgoDashboardLogin() {
+  if (currentUser && currentUser.role === "ngo_admin") {
+    window.location.assign("admin-dashboard.html");
+    return;
+  }
   setAuthRole("ngo");
   openAuthModal("login");
 }
 
 function openVolunteerDashboardLogin() {
+  if (currentUser && currentUser.role === "volunteer") {
+    window.location.assign("volunteer-dashboard.html");
+    return;
+  }
   setAuthRole("volunteer");
   openAuthModal("login");
 }
@@ -314,9 +458,9 @@ function setAuthRole(role) {
     .forEach(([id, selected]) => {
       const button = document.getElementById(id);
       button.setAttribute("aria-pressed", String(selected));
-      button.classList.toggle("bg-[#153B2E]", selected);
+      button.classList.toggle("bg-[#0F6976]", selected);
       button.classList.toggle("text-white", selected);
-      button.classList.toggle("text-[#48534D]", !selected);
+      button.classList.toggle("text-[#4B585A]", !selected);
     });
 }
 
@@ -384,25 +528,25 @@ function updateDashboardCounts() {
   totalHours = appliedItems.reduce((sum, opportunity) => sum + opportunity.hours, 0);
   appliedList.innerHTML = appliedItems.length
     ? appliedItems.map((opportunity) => `
-        <div class="p-3 rounded bg-[#F6F4EF] border border-[#DFDCD3] flex justify-between gap-2">
-          <span class="font-semibold text-[#121815] text-xs">${Api.escapeHtml(opportunity.title)}</span>
-          <span class="text-[11px] text-[#707A74] tabular-nums shrink-0">${Api.escapeHtml(opportunity.date)}</span>
+        <div class="p-3 rounded-xl bg-[#F4F8F8] border border-[#E3E8E8] flex justify-between gap-2">
+          <span class="font-semibold text-[#142022] text-xs">${Api.escapeHtml(opportunity.title)}</span>
+          <span class="text-[11px] text-[#707D7F] tabular-nums shrink-0">${Api.escapeHtml(opportunity.date)}</span>
         </div>`).join("")
-    : '<p class="text-xs text-[#707A74]">You have not applied to any drives yet.</p>';
+    : '<p class="text-xs text-[#707D7F]">You have not applied to any drives yet.</p>';
   document.getElementById("dash-hours-count").textContent = `${totalHours} hrs`;
   const savedItems = Array.from(bookmarkedIds)
     .map((id) => opportunities.find((opportunity) => opportunity.id === id))
     .filter(Boolean);
   savedList.innerHTML = savedItems.length
     ? savedItems.map((opportunity) => `
-        <div class="p-3 rounded bg-[#F6F4EF] border border-[#DFDCD3] flex items-center justify-between gap-2">
+        <div class="p-3 rounded-xl bg-[#F4F8F8] border border-[#E3E8E8] flex items-center justify-between gap-2">
           <div>
-            <div class="font-semibold text-[#121815] text-xs">${Api.escapeHtml(opportunity.title)}</div>
-            <div class="text-[11px] text-[#707A74]">${Api.escapeHtml(opportunity.location)}</div>
+            <div class="font-semibold text-[#142022] text-xs">${Api.escapeHtml(opportunity.title)}</div>
+            <div class="text-[11px] text-[#707D7F]">${Api.escapeHtml(opportunity.location)}</div>
           </div>
           <button type="button" data-saved-id="${Api.escapeHtml(opportunity.id)}" class="saved-apply hh-btn hh-btn-primary hh-btn-sm">Apply</button>
         </div>`).join("")
-    : '<p class="text-xs text-[#707A74]">Save opportunities to find them here.</p>';
+    : '<p class="text-xs text-[#707D7F]">Save opportunities to find them here.</p>';
 }
 
 async function openVerifiedNgosModal() {
@@ -418,12 +562,12 @@ async function openVerifiedNgosModal() {
     }
     result.ngos.forEach((ngo) => {
       const card = document.createElement("article");
-      card.className = "p-4 rounded bg-[#F6F4EF] border border-[#DFDCD3]";
+      card.className = "p-4 rounded-xl bg-[#F4F8F8] border border-[#E3E8E8]";
       const name = document.createElement("h4");
-      name.className = "font-semibold text-[#121815]";
+      name.className = "font-semibold text-[#142022]";
       name.textContent = ngo.name;
       const city = document.createElement("p");
-      city.className = "text-xs text-[#48534D] mt-1";
+      city.className = "text-xs text-[#4B585A] mt-1";
       city.textContent = ngo.city;
       const verified = document.createElement("span");
       verified.className = "hh-badge hh-badge-verified mt-2.5";
@@ -434,12 +578,6 @@ async function openVerifiedNgosModal() {
   } catch (error) {
     list.textContent = error.message;
   }
-}
-
-function toggleSearchOverlay() {
-  const overlay = document.getElementById("search-overlay");
-  overlay.classList.toggle("hidden");
-  if (!overlay.classList.contains("hidden")) document.getElementById("global-search-input").focus();
 }
 
 function toggleMobileMenu() {
@@ -505,6 +643,13 @@ document.getElementById("opportunities-grid").addEventListener("click", (event) 
   if (button.dataset.action === "reset") resetFilters();
 });
 
+document.getElementById("pagination-controls").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-page]");
+  if (!button || button.disabled) return;
+  currentPage = Number(button.dataset.page) || 1;
+  renderOpportunities();
+});
+
 document.getElementById("dash-saved-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-saved-id]");
   if (!button) return;
@@ -541,20 +686,12 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-document.querySelectorAll('[role="button"][tabindex="0"]').forEach((element) => {
-  element.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      element.click();
-    }
-  });
-});
-
 window.addEventListener("DOMContentLoaded", async () => {
   try {
     const session = await Api.get("/api/session");
     currentUser = session.user;
     if (session.csrfToken) Api.setCsrfToken(session.csrfToken);
+    renderAuthUI();
 
     const [opportunitiesResult, statsResult] = await Promise.allSettled([
       refreshOpportunities(),

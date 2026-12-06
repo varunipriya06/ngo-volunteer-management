@@ -5,8 +5,8 @@ function showAdminMessage(message, isError = false) {
   if (!status) return;
   status.textContent = message;
   status.className = isError
-    ? "rounded-md border border-[#EABDBD] bg-[#FCEEEE] px-4 py-3 text-sm font-medium text-[#8B1E1E]"
-    : "rounded-md border border-[#B6C9BE] bg-[#E6EFEA] px-4 py-3 text-sm font-medium text-[#153B2E]";
+    ? "rounded-xl border border-[#F4BEBE] bg-[#FDECEC] px-4 py-3 text-sm font-medium text-[#991B1B]"
+    : "rounded-xl border border-[#B8DEC9] bg-[#E6F4EE] px-4 py-3 text-sm font-medium text-[#0F6042]";
 }
 
 function renderAdminStats(stats) {
@@ -29,19 +29,19 @@ function renderVolunteers(filterText = "") {
 
   tbody.replaceChildren();
   if (!volunteers.length) {
-    tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-sm text-[#707A74]">No volunteers have applied to your opportunities yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-sm text-[#707D7F]">No volunteers have applied to your opportunities yet.</td></tr>';
     return;
   }
 
   volunteers.forEach((volunteer) => {
     const row = document.createElement("tr");
     row.innerHTML = `
-      <td class="font-semibold text-[#121815]">${Api.escapeHtml(volunteer.name)}</td>
-      <td class="text-[#48534D]">${Api.escapeHtml(volunteer.email)}<br><span class="text-xs text-[#707A74] tabular-nums">${Api.escapeHtml(volunteer.phone || "Phone not provided")}</span></td>
-      <td class="text-[#48534D]">${Api.escapeHtml(volunteer.city || "Not provided")}</td>
-      <td class="text-[#48534D]">${volunteer.skills.map(Api.escapeHtml).join(", ") || "None listed"}</td>
-      <td class="text-[#48534D]">${volunteer.participated.map(Api.escapeHtml).join(", ") || "No events yet"}</td>
-      <td class="text-[#707A74]">${Api.escapeHtml(volunteer.latest_update || "No recent update")}</td>`;
+      <td class="font-semibold text-[#142022]">${Api.escapeHtml(volunteer.name)}</td>
+      <td class="text-[#4B585A]">${Api.escapeHtml(volunteer.email)}<br><span class="text-xs text-[#707D7F] tabular-nums">${Api.escapeHtml(volunteer.phone || "Phone not provided")}</span></td>
+      <td class="text-[#4B585A]">${Api.escapeHtml(volunteer.city || "Not provided")}</td>
+      <td class="text-[#4B585A]">${volunteer.skills.map(Api.escapeHtml).join(", ") || "None listed"}</td>
+      <td class="text-[#4B585A]">${volunteer.participated.map(Api.escapeHtml).join(", ") || "No events yet"}</td>
+      <td class="text-[#707D7F]">${Api.escapeHtml(volunteer.latest_update || "No recent update")}</td>`;
     tbody.appendChild(row);
   });
 }
@@ -55,7 +55,7 @@ function renderEvents(events) {
   attendanceSelect.replaceChildren();
 
   if (!events.length) {
-    tbody.innerHTML = '<tr><td colspan="4" class="px-4 py-8 text-center text-sm text-[#707A74]">No opportunities have been published by this NGO yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="px-4 py-8 text-center text-sm text-[#707D7F]">No opportunities have been published by this NGO yet.</td></tr>';
     qrSelect.add(new Option("No events available", ""));
     attendanceSelect.add(new Option("No events available", ""));
     return;
@@ -64,10 +64,10 @@ function renderEvents(events) {
   events.forEach((event) => {
     const row = document.createElement("tr");
     row.innerHTML = `
-      <td class="font-semibold text-[#121815]">${Api.escapeHtml(event.title)}</td>
-      <td class="text-[#48534D]">${Api.escapeHtml(dashboardData.ngo.name)}</td>
-      <td class="text-[#48534D] tabular-nums whitespace-nowrap">${Api.escapeHtml(event.date)}</td>
-      <td class="text-[#48534D]">${Api.escapeHtml(event.volunteers)} <span class="text-xs text-[#707A74] tabular-nums">(${event.signup_count} applied)</span></td>`;
+      <td class="font-semibold text-[#142022]">${Api.escapeHtml(event.title)}</td>
+      <td class="text-[#4B585A]">${Api.escapeHtml(dashboardData.ngo.name)}</td>
+      <td class="text-[#4B585A] tabular-nums whitespace-nowrap">${Api.escapeHtml(event.date)}</td>
+      <td class="text-[#4B585A]">${Api.escapeHtml(event.volunteers)} <span class="text-xs text-[#707D7F] tabular-nums">(${event.signup_count} applied)</span></td>`;
     tbody.appendChild(row);
 
     qrSelect.add(new Option(`${event.title} (${event.date})`, event.id));
@@ -99,7 +99,7 @@ function renderAttendance(records) {
   const tbody = document.getElementById("attendanceTableBody");
   tbody.replaceChildren();
   if (!records.length) {
-    tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-sm text-[#707A74]">There are no attendance records yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-sm text-[#707D7F]">There are no attendance records yet.</td></tr>';
     return;
   }
 
@@ -107,11 +107,11 @@ function renderAttendance(records) {
     const row = document.createElement("tr");
     const statusClass = record.status === "Present" ? "hh-badge-verified" : "hh-badge-rejected";
     row.innerHTML = `
-      <td class="font-semibold text-[#121815]">${Api.escapeHtml(record.volunteer)}</td>
-      <td class="text-[#48534D]">${Api.escapeHtml(record.event)}</td>
+      <td class="font-semibold text-[#142022]">${Api.escapeHtml(record.volunteer)}</td>
+      <td class="text-[#4B585A]">${Api.escapeHtml(record.event)}</td>
       <td><span class="hh-badge ${statusClass}">${Api.escapeHtml(record.status)}${record.checkin_method === "qr" ? " · QR" : ""}</span></td>
-      <td class="text-[#48534D]">${Api.escapeHtml(record.update_note || "—")}</td>
-      <td class="text-xs text-[#707A74] tabular-nums whitespace-nowrap">${Api.escapeHtml(new Date(record.attended_at).toLocaleString())}</td>`;
+      <td class="text-[#4B585A]">${Api.escapeHtml(record.update_note || "—")}</td>
+      <td class="text-xs text-[#707D7F] tabular-nums whitespace-nowrap">${Api.escapeHtml(new Date(record.attended_at).toLocaleString())}</td>`;
     tbody.appendChild(row);
   });
 }
@@ -119,7 +119,7 @@ function renderAttendance(records) {
 function renderDonations(donations) {
   const tbody = document.getElementById("donationsTableBody");
   if (!donations.length) {
-    tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-sm text-[#707A74]">No donation records yet. Donation collection is not enabled.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-sm text-[#707D7F]">No donation records yet. Donation collection is not enabled.</td></tr>';
     return;
   }
   tbody.replaceChildren();
@@ -132,12 +132,12 @@ function renderVerification(application) {
     pill.textContent = "Pending Review";
     pill.className = "hh-badge hh-badge-pending shrink-0";
     notice.textContent = "Your registration is awaiting document review. You can view the dashboard, but publishing opportunities is available after verification.";
-    notice.className = "rounded-md border border-[#E0CFAF] bg-[#F8F2E8] px-4 py-3 text-sm text-[#7A511D]";
+    notice.className = "rounded-xl border border-[#F2D6A2] bg-[#FEF5E7] px-4 py-3 text-sm text-[#8A5300]";
   } else if (application.status === "Rejected") {
     pill.textContent = "Verification Rejected";
     pill.className = "hh-badge hh-badge-rejected shrink-0";
     notice.textContent = "Your registration was not approved. Contact the platform team before resubmitting documents.";
-    notice.className = "rounded-md border border-[#EABDBD] bg-[#FCEEEE] px-4 py-3 text-sm text-[#8B1E1E]";
+    notice.className = "rounded-xl border border-[#F4BEBE] bg-[#FDECEC] px-4 py-3 text-sm text-[#991B1B]";
   } else {
     pill.textContent = "Verified Partner";
     pill.className = "hh-badge hh-badge-verified shrink-0";
@@ -201,7 +201,7 @@ document.getElementById("generateQrBtn").addEventListener("click", async () => {
       text: result.code,
       width: 112,
       height: 112,
-      colorDark: "#153B2E",
+      colorDark: "#0F6976",
       colorLight: "#ffffff"
     });
     document.getElementById("qrEventLabel").textContent = event.title;

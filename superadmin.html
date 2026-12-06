@@ -7,122 +7,149 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/app.css">
 </head>
-<body class="antialiased selection:bg-[#153B2E] selection:text-white">
+<body class="antialiased selection:bg-[#0F6976] selection:text-white">
 
-  <header class="hh-header">
-    <div class="hh-container h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3">
-        <div class="w-9 h-9 flex items-center justify-center border border-[#DFDCD3] rounded-md bg-[#F6F4EF]">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" aria-hidden="true">
-            <path d="M32 37.5C32 37.5 18.5 28.8 18.5 19.2C18.5 14.9 21.9 11.5 26.1 11.5C28.6 11.5 30.8 12.7 32 14.6C33.2 12.7 35.4 11.5 37.9 11.5C42.1 11.5 45.5 14.9 45.5 19.2C45.5 28.8 32 37.5 32 37.5Z" fill="#153B2E"/>
-            <path d="M12.5 23.5C11.2 23.8 10.3 25.1 10.6 26.4L13.1 38.2C13.7 41.1 15.4 43.7 17.9 45.4L25.8 50.8C27.2 51.7 29 51.2 29.7 49.7C30.3 48.4 29.8 46.9 28.6 46.1L21.9 41.6C20.5 40.7 19.6 39.2 19.3 37.6L17.9 30.8L23.2 35.5C24.3 36.5 26 36.4 26.9 35.2C27.8 34.1 27.6 32.4 26.5 31.5L16.3 23.9C15.2 23.1 13.8 23.2 12.5 23.5Z" fill="#153B2E"/>
-            <path d="M51.5 23.5C52.8 23.8 53.7 25.1 53.4 26.4L50.9 38.2C50.3 41.1 48.6 43.7 46.1 45.4L38.2 50.8C36.8 51.7 35 51.2 34.3 49.7C33.7 48.4 34.2 46.9 35.4 46.1L42.1 41.6C43.5 40.7 44.4 39.2 44.7 37.6L46.1 30.8L40.8 35.5C39.7 36.5 38 36.4 37.1 35.2C36.2 34.1 36.4 32.4 37.5 31.5L47.7 23.9C48.8 23.1 50.2 23.2 51.5 23.5Z" fill="#153B2E"/>
+  <div class="hh-shell">
+
+    <!-- Left Sidebar -->
+    <aside class="hh-sidebar hidden lg:flex sticky top-0 h-screen z-30">
+      <div class="p-4">
+        <a href="index.html" class="flex items-center gap-2.5 px-2 py-2 mb-5">
+          <div class="w-9 h-9 rounded-full bg-[#E6F2F4] border border-[#B3D5DA] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" aria-hidden="true">
+              <path d="M32 37.5C32 37.5 18.5 28.8 18.5 19.2C18.5 14.9 21.9 11.5 26.1 11.5C28.6 11.5 30.8 12.7 32 14.6C33.2 12.7 35.4 11.5 37.9 11.5C42.1 11.5 45.5 14.9 45.5 19.2C45.5 28.8 32 37.5 32 37.5Z" fill="#0F6976"/>
+              <path d="M12.5 23.5C11.2 23.8 10.3 25.1 10.6 26.4L13.1 38.2C13.7 41.1 15.4 43.7 17.9 45.4L25.8 50.8C27.2 51.7 29 51.2 29.7 49.7C30.3 48.4 29.8 46.9 28.6 46.1L21.9 41.6C20.5 40.7 19.6 39.2 19.3 37.6L17.9 30.8L23.2 35.5C24.3 36.5 26 36.4 26.9 35.2C27.8 34.1 27.6 32.4 26.5 31.5L16.3 23.9C15.2 23.1 13.8 23.2 12.5 23.5Z" fill="#0F6976"/>
+              <path d="M51.5 23.5C52.8 23.8 53.7 25.1 53.4 26.4L50.9 38.2C50.3 41.1 48.6 43.7 46.1 45.4L38.2 50.8C36.8 51.7 35 51.2 34.3 49.7C33.7 48.4 34.2 46.9 35.4 46.1L42.1 41.6C43.5 40.7 44.4 39.2 44.7 37.6L46.1 30.8L40.8 35.5C39.7 36.5 38 36.4 37.1 35.2C36.2 34.1 36.4 32.4 37.5 31.5L47.7 23.9C48.8 23.1 50.2 23.2 51.5 23.5Z" fill="#0F6976"/>
+            </svg>
+          </div>
+          <span class="sidebar-label text-[18px] font-extrabold tracking-tight text-[#0F6976]">Hands Of Hope</span>
+        </a>
+
+        <nav class="space-y-1" aria-label="Verification Portal navigation">
+          <a href="index.html" class="hh-nav-item">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.8 9.2l-1.9 4.7-4.7 1.9 1.9-4.7 4.7-1.9z"/>
+            </svg>
+            <span class="sidebar-label">Public Directory</span>
+          </a>
+
+          <a href="superadmin.html" class="hh-nav-item is-active">
+            <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span class="sidebar-label">Verification Queue</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-[#E3E8E8]">
+        <button id="superadmin-logout" type="button" class="hidden hh-nav-item">
+          <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
           </svg>
-        </div>
-        <div>
-          <span class="text-[17px] font-bold text-[#121815] block leading-none">Hands Of Hope</span>
-          <span class="text-[11px] font-medium text-[#153B2E] mt-1 block">Platform Verification Portal</span>
-        </div>
-      </a>
+          <span class="sidebar-label">Sign out</span>
+        </button>
+      </div>
+    </aside>
 
-      <div class="flex items-center gap-2.5">
-        <a href="index.html" class="hh-btn hh-btn-ghost hh-btn-sm">
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="hh-topbar">
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="lg:hidden font-bold text-[#0F6976] text-base">Hands Of Hope</a>
+          <h1 class="text-base sm:text-lg font-bold text-[#142022]">Platform Verification Portal</h1>
+        </div>
+        <a href="index.html" class="hh-btn hh-btn-secondary hh-btn-sm">
           &larr; Back to Portal
         </a>
-        <button id="superadmin-logout" type="button" class="hidden hh-btn hh-btn-secondary hh-btn-sm">Sign out</button>
-      </div>
-    </div>
-  </header>
+      </header>
 
-  <!-- Sign-In Section -->
-  <section id="superadmin-login" class="max-w-md mx-auto px-4 py-12">
-    <div class="hh-card p-6 sm:p-8">
-      <div class="text-[11px] font-semibold uppercase tracking-wider text-[#9C6B2F]">Restricted Access</div>
-      <h1 class="font-display mt-1 text-2xl font-semibold text-[#121815]">Platform Administrator Sign-In</h1>
-      <p class="mt-1.5 text-sm text-[#48534D]">Review and verify submitted 12A/80G NGO credentials.</p>
+      <!-- Sign-In Section -->
+      <section id="superadmin-login" class="max-w-md w-full mx-auto px-4 py-12">
+        <div class="hh-card p-6 sm:p-8">
+          <span class="hh-badge mb-2">Restricted Access</span>
+          <h2 class="text-xl font-bold text-[#142022]">Platform Administrator Sign-In</h2>
+          <p class="mt-1 text-sm text-[#707D7F]">Review and verify submitted 12A/80G NGO credentials.</p>
 
-      <form id="superadmin-login-form" class="mt-6 space-y-4">
+          <form id="superadmin-login-form" class="mt-6 space-y-4">
+            <div>
+              <label for="superadmin-email" class="hh-label">Email</label>
+              <input id="superadmin-email" type="email" required autocomplete="username" maxlength="254" class="hh-input" />
+            </div>
+            <div>
+              <label for="superadmin-password" class="hh-label">Password</label>
+              <input id="superadmin-password" type="password" required autocomplete="current-password" maxlength="200" class="hh-input" />
+            </div>
+            <button type="submit" class="hh-btn hh-btn-primary w-full">Sign in</button>
+            <p id="superadmin-auth-status" role="alert" aria-live="polite" class="text-sm text-[#991B1B]"></p>
+          </form>
+
+          <div class="mt-5 pt-4 border-t border-[#E3E8E8] text-xs text-[#707D7F] leading-relaxed">
+            First-time setup: create the initial administrator from the project directory with
+            <code class="font-mono-code bg-[#F4F8F8] px-1.5 py-0.5 rounded border border-[#E3E8E8] text-[#142022]">npm run create-superadmin -- admin@example.org</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Verification Console -->
+      <main id="superadmin-main" class="hidden flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-5xl w-full mx-auto space-y-6">
         <div>
-          <label for="superadmin-email" class="hh-label">Email</label>
-          <input id="superadmin-email" type="email" required autocomplete="username" maxlength="254" class="hh-input" />
+          <h2 class="text-[22px] font-bold text-[#142022]">NGO Verification Queue</h2>
+          <p class="text-xs text-[#707D7F] mt-0.5">Review submitted 12A/80G certificates before granting verified partner status</p>
         </div>
-        <div>
-          <label for="superadmin-password" class="hh-label">Password</label>
-          <input id="superadmin-password" type="password" required autocomplete="current-password" maxlength="200" class="hh-input" />
-        </div>
-        <button type="submit" class="hh-btn hh-btn-primary w-full">Sign in</button>
-        <p id="superadmin-auth-status" role="alert" aria-live="polite" class="text-sm text-[#8B1E1E]"></p>
-      </form>
 
-      <div class="mt-5 pt-4 border-t border-[#DFDCD3] text-xs text-[#707A74] leading-relaxed">
-        First-time setup: create the initial administrator from the project directory with
-        <code class="font-mono-code bg-[#F6F4EF] px-1.5 py-0.5 rounded border border-[#DFDCD3] text-[#121815]">npm run create-superadmin -- admin@example.org</code>.
-      </div>
+        <p id="sa-status" role="status" aria-live="polite" class="empty:hidden"></p>
+
+        <!-- 3-Column KPI Strip -->
+        <section class="hh-card">
+          <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E3E8E8]">
+            <div class="p-5">
+              <div class="text-xs font-semibold text-[#707D7F]">Pending Document Reviews</div>
+              <div id="sa-pending" class="mt-1.5 text-2xl font-bold text-[#8A5300] tabular-nums">0</div>
+            </div>
+            <div class="p-5">
+              <div class="text-xs font-semibold text-[#707D7F]">Verified NGOs</div>
+              <div id="sa-verified" class="mt-1.5 text-2xl font-bold text-[#0F6976] tabular-nums">0</div>
+            </div>
+            <div class="p-5">
+              <div class="text-xs font-semibold text-[#707D7F]">Total Applications</div>
+              <div id="sa-total" class="mt-1.5 text-2xl font-bold text-[#142022] tabular-nums">0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Document Review Table -->
+        <section class="hh-card p-6">
+          <div class="pb-4 mb-5 border-b border-[#E3E8E8]">
+            <h3 class="text-base font-bold text-[#142022]">NGO Registration &amp; 80G Document Queue</h3>
+            <p class="text-xs text-[#707D7F] mt-1">Inspect uploaded certificates and approve or reject partner applications.</p>
+          </div>
+
+          <div class="hh-table-wrap">
+            <table class="hh-table">
+              <thead>
+                <tr>
+                  <th>NGO Name</th>
+                  <th>80G / Reg ID</th>
+                  <th>City &amp; Email</th>
+                  <th>Review Document</th>
+                  <th>Status</th>
+                  <th class="text-right">Verification Decision</th>
+                </tr>
+              </thead>
+              <tbody id="applicationsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
-  </section>
-
-  <!-- Main Verification Console -->
-  <main id="superadmin-main" class="hidden hh-container py-8 space-y-6">
-    <div class="pb-4 border-b border-[#DFDCD3]">
-      <div class="text-[11px] font-semibold uppercase tracking-wider text-[#9C6B2F]">Document Audit</div>
-      <h1 class="font-display mt-1 text-[28px] sm:text-[32px] font-semibold text-[#121815] leading-tight">
-        NGO Verification Queue
-      </h1>
-    </div>
-
-    <p id="sa-status" role="status" aria-live="polite" class="empty:hidden"></p>
-
-    <!-- 3-Column Unified KPI Strip -->
-    <section class="bg-white border border-[#DFDCD3] rounded-md">
-      <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#DFDCD3]">
-        <div class="p-5 sm:p-6">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Pending Document Reviews</div>
-          <div id="sa-pending" class="mt-2 text-3xl font-bold text-[#7A511D] tabular-nums">0</div>
-          <div class="mt-1 text-xs text-[#48534D]">Awaiting verification decision</div>
-        </div>
-        <div class="p-5 sm:p-6">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Verified NGOs</div>
-          <div id="sa-verified" class="mt-2 text-3xl font-bold text-[#153B2E] tabular-nums">0</div>
-          <div class="mt-1 text-xs text-[#48534D]">Approved to publish drives</div>
-        </div>
-        <div class="p-5 sm:p-6">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#707A74]">Total Applications</div>
-          <div id="sa-total" class="mt-2 text-3xl font-bold text-[#121815] tabular-nums">0</div>
-          <div class="mt-1 text-xs text-[#48534D]">All submitted records</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Document Review Table -->
-    <section class="hh-card p-6">
-      <div class="pb-4 mb-5 border-b border-[#DFDCD3]">
-        <h2 class="text-base font-bold text-[#121815]">NGO Registration &amp; 80G Document Queue</h2>
-        <p class="text-xs text-[#707A74] mt-1">Review submitted 12A/80G certificates before granting verified partner status.</p>
-      </div>
-
-      <div class="hh-table-wrap">
-        <table class="hh-table">
-          <thead>
-            <tr>
-              <th>NGO Name</th>
-              <th>80G / Reg ID</th>
-              <th>City &amp; Email</th>
-              <th>Review Document</th>
-              <th>Status</th>
-              <th class="text-right">Verification Decision</th>
-            </tr>
-          </thead>
-          <tbody id="applicationsTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
+  </div>
 
   <script src="js/api.js"></script>
   <script src="js/superadmin.js"></script>
